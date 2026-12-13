@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+:root {
+  --font-space-grotesk: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+  --navy-primary: #142e50;
+  --navy-obsidian: #071222;
+  --navy-surface: #0d203a;
+  --lime-electric: #70c900;
+  --lime-deep: #4e8f00;
+  --teal-circuit: #0799a5;
+  --teal-glow: #18c8d4;
+  --surface-white: #ffffff;
+  --surface-ice: #f3f8fc;
+  --text-slate: #475569;
+  --text-ice: #cbd5e1;
+}
+
+@theme inline {
+  --color-navy-primary: var(--navy-primary);
+  --color-navy-obsidian: var(--navy-obsidian);
+  --color-navy-surface: var(--navy-surface);
+  --color-lime-electric: var(--lime-electric);
+  --color-lime-deep: var(--lime-deep);
+  --color-teal-circuit: var(--teal-circuit);
+  --color-teal-glow: var(--teal-glow);
+  --color-surface-ice: var(--surface-ice);
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--navy-obsidian);
+  color: var(--navy-primary);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Signature Reboot Gradients */
+.text-reboot-gradient {
+  background: linear-gradient(135deg, #18c8d4 0%, #0799a5 40%, #70c900 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-reboot-gradient-light {
+  background: linear-gradient(135deg, #142e50 0%, #0799a5 55%, #4e8f00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-reboot-gradient {
+  background: linear-gradient(135deg, #0799a5 0%, #70c900 100%);
+}
+
+.bg-deep-space {
+  background: radial-gradient(circle at 65% 32%, rgba(7, 153, 165, 0.2) 0%, rgba(20, 46, 80, 0.55) 35%, #071222 72%);
+  background-color: #071222;
+}
+
+/* Architectural Circuit Grid */
+.bg-circuit-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(24, 200, 212, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 200, 212, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-circuit-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(20, 46, 80, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 46, 80, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Glassmorphism Surfaces */
+.glass-dark {
+  background: rgba(13, 32, 58, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(24, 200, 212, 0.16);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(20, 46, 80, 0.09);
+}
+
+/* Marquee Ticker */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Floating 3D Fallback Animation */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Hide scrollbars cleanly for mobile horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-float-slow,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
+}
