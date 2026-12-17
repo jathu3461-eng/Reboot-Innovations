@@ -1,11 +1,10 @@
 # REBOOT INNOVATIONS
 
-Official corporate website for **REBOOT INNOVATIONS** — built with Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, Framer Motion, and Zod.
+Official corporate website for **REBOOT INNOVATIONS** — built with Next.js (App Router), Tailwind CSS, and Framer Motion.
 
 ## Features
-- Clean, fast-loading corporate hero with official REBOOT INNOVATIONS brand identity, core capability tiles, and Python, Java, JavaScript, React, and Flutter stack highlights
+- Clean, fast-loading corporate hero with official REBOOT INNOVATIONS brand identity, core capability tiles, and delivery guarantees
 - All 10 company services with category filters, live counts, transparent engagement models, and smart quotation deep-links
-- Interactive Technology Stack explorer & Full Stack Matrix
 - Filterable Solution Blueprints & Reference Architectures with 6 bespoke miniature UI previews, accessible detail modals, and deep-linking
 - Smart Contact & Quotation form with multi-select services, budget/timeline pills, honeypot spam protection, rate limiting, Resend email delivery, and direct WhatsApp integration
 - SEO-ready: per-route metadata, `next/font/google`, JSON-LD structured data, dynamic OpenGraph preview image, `sitemap.xml`, and `robots.txt`

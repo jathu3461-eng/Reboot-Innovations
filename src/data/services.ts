@@ -54,7 +54,7 @@ export const SERVICES: ServiceItem[] = [
       "Modern interactive UI & smooth micro-animations",
       "Mobile-first responsive architecture",
       "Technical SEO & Core Web Vitals optimization",
-      "Modern Next.js, React & CMS integration",
+      "Easy content management & fast cloud hosting",
     ],
     idealFor: ["Corporate Brands", "Startups", "Service Businesses"],
     accent: "teal",
@@ -112,9 +112,9 @@ export const SERVICES: ServiceItem[] = [
     category: "Apps & Software",
     tagline: "Smooth, native-grade Android apps built for everyday users.",
     description:
-      "From on-demand delivery and booking apps to field-sales and loyalty apps, we engineer fast, secure Android applications using Java, Kotlin, and Flutter.",
+      "From on-demand delivery and booking apps to field-sales and loyalty apps, we build fast, reliable Android applications tailored for everyday users.",
     features: [
-      "Native Android (Java/Kotlin) & Flutter builds",
+      "Smooth, responsive Android app builds",
       "Offline-first sync & real-time push notifications",
       "Secure payment, GPS & API integrations",
       "End-to-end Google Play Store publishing",
@@ -133,7 +133,7 @@ export const SERVICES: ServiceItem[] = [
     category: "Apps & Software",
     tagline: "Precision software tailored around your exact operations.",
     description:
-      "When off-the-shelf tools fall short, we architect scalable web and desktop applications in Python, Java, and TypeScript built specifically for your business logic.",
+      "When off-the-shelf tools fall short, we build scalable web and desktop business applications tailored specifically around your workflows.",
     features: [
       "Bespoke architecture & clean API ecosystems",
       "Legacy system modernization & cloud migration",
@@ -240,7 +240,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "From digital transformation roadmaps and security audits to dedicated technical support, we keep your systems fast, secure, and always online.",
     features: [
-      "Technology stack & architecture consulting",
+      "Digital roadmap & system architecture consulting",
       "Cloud infrastructure setup & security hardening",
       "Proactive monitoring, backups & maintenance",
       "Dedicated SLA-backed technical support",

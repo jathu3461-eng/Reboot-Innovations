@@ -65,7 +65,7 @@ export function HomeWhyAndCTA() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <span className="inline-block font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold uppercase tracking-[0.2em] text-[#70C900] mb-3">
-              {"// 04. Why Choose REBOOT INNOVATIONS"}
+              {"// 03. Why Choose REBOOT INNOVATIONS"}
             </span>
             <h2 className="font-[family-name:var(--font-space-grotesk)] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.025em]">
               Precision Engineering.{" "}

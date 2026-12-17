@@ -131,12 +131,12 @@ function ProjectsContent() {
                     </p>
 
                     <div className="flex flex-wrap gap-1.5 pt-2">
-                      {project.technologies.map((tech) => (
+                      {project.highlights.map((item) => (
                         <span
-                          key={tech}
+                          key={item}
                           className="rounded-full bg-[#F3F8FC] border border-[#142E50]/10 px-2.5 py-1 font-[family-name:var(--font-jetbrains-mono)] text-[10px] font-semibold text-[#142E50]"
                         >
-                          {tech}
+                          {item}
                         </span>
                       ))}
                     </div>
@@ -243,12 +243,12 @@ function ProjectsContent() {
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
                 <div className="flex flex-wrap gap-1.5">
-                  {selectedProject.technologies.map((tech) => (
+                  {selectedProject.highlights.map((item) => (
                     <span
-                      key={tech}
+                      key={item}
                       className="rounded-full bg-[#142E50]/8 px-3 py-1 font-[family-name:var(--font-jetbrains-mono)] text-xs font-semibold text-[#142E50]"
                     >
-                      {tech}
+                      {item}
                     </span>
                   ))}
                 </div>

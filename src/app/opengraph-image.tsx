@@ -100,7 +100,7 @@ export default function OpenGraphImage() {
         >
           <span>Colombo, Sri Lanka • Serving Clients Worldwide</span>
           <span style={{ color: "#18C8D4", fontWeight: 700 }}>
-            Python • Java • JavaScript • React • Flutter
+            Custom Digital Solutions Built to Scale
           </span>
         </div>
       </div>

@@ -18,7 +18,7 @@ export interface ProjectItem {
   challenge: string;
   solution: string;
   capabilities: { label: string; value: string }[];
-  technologies: string[];
+  highlights: string[];
   liveUrl?: string;
   visualTheme: {
     primary: string;
@@ -48,17 +48,17 @@ export const PROJECTS: ProjectItem[] = [
     tagline:
       "Touchscreen Point of Sale engineered for rapid barcode checkout and real-time multi-branch inventory sync.",
     description:
-      "An offline-resilient Point of Sale architecture designed for supermarkets, restaurants, and retail chains—combining sub-second billing, thermal receipt printing, and live profit dashboards.",
+      "An offline-resilient Point of Sale solution designed for supermarkets, restaurants, and retail chains—combining instant billing, thermal receipt printing, and live profit dashboards.",
     challenge:
       "Growing retail shops often struggle with slow legacy billing software, stock mismatches across outlets, and disrupted checkouts during internet drops.",
     solution:
-      "We architect an offline-first POS terminal with instant barcode lookup, cashier shift audits, automated stock alerts, and background cloud synchronization.",
+      "We deliver an offline-first POS terminal with instant barcode lookup, cashier shift audits, automated stock alerts, and background cloud synchronization.",
     capabilities: [
       { label: "Checkout Mode", value: "Offline + Cloud" },
       { label: "Hardware", value: "Barcode & Print" },
       { label: "Scalability", value: "Multi-Branch" },
     ],
-    technologies: ["Java", "React", "PostgreSQL", "Node.js"],
+    highlights: ["Offline Billing", "Barcode & Thermal Print", "Multi-Branch Sync", "Profit Reports"],
     visualTheme: {
       primary: "#0D203A",
       accent: "#0799A5",
@@ -76,21 +76,21 @@ export const PROJECTS: ProjectItem[] = [
     tagline:
       "Dual customer & rider Android application with live GPS tracking, push notifications, and digital proof of delivery.",
     description:
-      "A smooth Flutter and native Android architecture connecting customers, dispatchers, and field agents with real-time map routing, automated WhatsApp status alerts, and cash/card settlement.",
+      "A smooth Android mobile app connecting customers, dispatchers, and field agents with real-time map routing, automated WhatsApp status alerts, and cash/card settlement.",
     challenge:
       "Manual phone bookings and missing live tracking increase support workload and frustrate customers waiting for deliveries or field visits.",
     solution:
-      "We build a clean 60fps Android suite with GPS telemetry, offline route caching, role-based rider dashboards, and Play Store publishing.",
+      "We build a fast, reliable Android suite with GPS telemetry, offline route caching, rider dashboards, and complete Google Play Store publishing.",
     capabilities: [
-      { label: "Performance", value: "60 FPS Native" },
+      { label: "Experience", value: "Smooth & Fast" },
       { label: "Tracking", value: "Live GPS + Push" },
       { label: "Delivery", value: "Play Store Ready" },
     ],
-    technologies: ["Flutter", "Python", "Firebase", "Kotlin"],
+    highlights: ["Live GPS Map", "Customer & Rider Apps", "Push Alerts", "Digital POD"],
     visualTheme: {
       primary: "#071222",
       accent: "#70C900",
-      badge: "ANDROID APP • 60FPS",
+      badge: "ANDROID MOBILE APP",
       mockupType: "mobile",
     },
   },
@@ -104,17 +104,17 @@ export const PROJECTS: ProjectItem[] = [
     tagline:
       "Mobile-first online storefront synced with warehouse/POS stock and streamlined 2-step checkout.",
     description:
-      "A high-speed Next.js e-commerce platform tailored for mobile shoppers—supporting local & international payment gateways, instant product filtering, and automated WhatsApp order updates.",
+      "A high-speed online store tailored for mobile shoppers—supporting local & international payment gateways, instant product filtering, and automated WhatsApp order updates.",
     challenge:
       "Generic template stores load slowly on mobile networks, create checkout friction, and frequently oversell items when online stock isn't synced with physical stores.",
     solution:
-      "We engineer a server-rendered Next.js storefront with real-time inventory webhooks, SEO-rich product pages, and abandoned-cart recovery flows.",
+      "We build a fast, mobile-first online storefront with real-time inventory sync, SEO-rich product pages, and abandoned-cart recovery flows.",
     capabilities: [
       { label: "Checkout", value: "2-Step Mobile" },
       { label: "Inventory", value: "Live POS Sync" },
       { label: "Payments", value: "Local & Global" },
     ],
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    highlights: ["Live POS Stock Sync", "Mobile Checkout", "Local Payments", "Order Tracking"],
     visualTheme: {
       primary: "#142E50",
       accent: "#18C8D4",
@@ -132,17 +132,17 @@ export const PROJECTS: ProjectItem[] = [
     tagline:
       "Centralized Finance, HR, Payroll, Procurement & Inventory ERP tailored around your exact approval workflows.",
     description:
-      "A modular cloud business management system that replaces fragmented spreadsheets with automated invoicing, role-based access control, and real-time executive KPI visibility.",
+      "A modular cloud business management platform that replaces fragmented spreadsheets with automated invoicing, role-based access control, and real-time executive KPI visibility.",
     challenge:
       "Disconnected spreadsheets across accounting, HR, and warehouses slow down monthly closing and introduce costly manual entry errors.",
     solution:
-      "We deliver a custom Python & React ERP tailored to your department workflows, complete with automated tax summaries, audit logs, and scheduled backups.",
+      "We deliver a custom cloud ERP tailored to your department workflows, complete with automated tax summaries, audit logs, and scheduled cloud backups.",
     capabilities: [
       { label: "Modules", value: "Finance, HR, Stock" },
-      { label: "Security", value: "Role-Based RBAC" },
+      { label: "Security", value: "Role-Based Access" },
       { label: "Reporting", value: "Live Executive KPI" },
     ],
-    technologies: ["Python", "React", "PostgreSQL", "TypeScript"],
+    highlights: ["Finance & Payroll", "Inventory Control", "Approval Workflows", "Cloud Backups"],
     visualTheme: {
       primary: "#0B1B33",
       accent: "#70C900",
@@ -160,17 +160,17 @@ export const PROJECTS: ProjectItem[] = [
     tagline:
       "Modern corporate web presence engineered for sub-second speed, high Google SEO, and instant lead capture.",
     description:
-      "A high-impact Next.js brand website featuring crisp editorial UI, smart service quotation funnels, and direct WhatsApp & email lead routing.",
+      "A high-impact corporate website featuring crisp visual design, smart service quotation funnels, and direct WhatsApp & email lead routing.",
     challenge:
       "Static template websites fail to differentiate ambitious brands or convert mobile visitors into qualified quotation inquiries.",
     solution:
-      "We combine conversion-focused UX architecture, strict Core Web Vitals optimization, structured JSON-LD SEO, and frictionless multi-channel lead capture.",
+      "We combine conversion-focused design, lightning-fast mobile speed, technical Google SEO, and frictionless multi-channel lead capture.",
     capabilities: [
-      { label: "Performance", value: "Sub-Second LCP" },
-      { label: "Technical SEO", value: "JSON-LD + SSR" },
+      { label: "Speed", value: "Instant Load" },
+      { label: "Visibility", value: "Google SEO Ready" },
       { label: "Conversion", value: "Smart Quote + WA" },
     ],
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    highlights: ["Mobile-First Design", "Google SEO", "Smart Quote Form", "WhatsApp Routing"],
     visualTheme: {
       primary: "#071222",
       accent: "#0799A5",
@@ -192,13 +192,13 @@ export const PROJECTS: ProjectItem[] = [
     challenge:
       "Businesses often waste ad spend driving traffic to slow pages with no conversion tracking or timely lead follow-up.",
     solution:
-      "We pair GA4 & Meta Pixel attribution with conversion-engineered landing pages and instant WhatsApp lead routing so every ad rupee is accounted for.",
+      "We pair full conversion analytics with high-converting landing pages and instant WhatsApp lead routing so every ad rupee is accounted for.",
     capabilities: [
       { label: "Acquisition", value: "SEO + Meta + Google" },
-      { label: "Tracking", value: "GA4 & Pixel Setup" },
+      { label: "Tracking", value: "Live ROI Analytics" },
       { label: "Follow-Up", value: "WhatsApp Automation" },
     ],
-    technologies: ["SEO", "Google Ads", "Meta Ads", "Automation"],
+    highlights: ["Local & Global SEO", "Google Ads", "Meta Ads", "Lead Automation"],
     visualTheme: {
       primary: "#0D203A",
       accent: "#70C900",

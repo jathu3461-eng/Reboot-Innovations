@@ -13,7 +13,6 @@ const QUICK_LINKS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Technologies", href: "/technologies" },
   { label: "Solutions & Work", href: "/projects" },
   { label: "Contact Us", href: "/contact" },
 ];

@@ -31,7 +31,7 @@ const INTRO_PILLARS = [
     num: "03",
     icon: Shield,
     title: "Reliable Long-Term Partner",
-    desc: "Clean TypeScript, Python, Java, and Flutter codebases, transparent milestone timelines, and dedicated post-launch support.",
+    desc: "Clean, maintainable business software, transparent milestone timelines, and dedicated post-launch support.",
   },
 ];
 

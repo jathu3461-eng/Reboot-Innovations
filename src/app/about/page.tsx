@@ -28,7 +28,7 @@ const VALUES = [
   {
     icon: Cpu,
     title: "Engineering Precision",
-    desc: "Clean TypeScript, Python, Java, React, and Flutter architectures built for speed, security, and long-term scale.",
+    desc: "Clean, reliable web, mobile, and business software engineered for speed, security, and long-term scale.",
   },
   {
     icon: HeartHandshake,

@@ -20,7 +20,7 @@ export function HomeProjectsSpotlight() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold uppercase tracking-[0.2em] text-[#0799A5] mb-3">
               <Layers className="w-4 h-4" />
-              <span>{"// 03. Solution Blueprints"}</span>
+              <span>{"// 02. Solution Blueprints"}</span>
             </span>
             <h2 className="font-[family-name:var(--font-space-grotesk)] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#142E50]">
               Engineered Reference Architectures
@@ -74,12 +74,12 @@ export function HomeProjectsSpotlight() {
 
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                     <div className="flex flex-wrap gap-1.5">
-                      {activeProject.technologies.map((tech) => (
+                      {activeProject.highlights.map((item) => (
                         <span
-                          key={tech}
+                          key={item}
                           className="rounded-full bg-white border border-[#142E50]/12 px-3 py-1 font-[family-name:var(--font-jetbrains-mono)] text-[11px] font-semibold text-[#142E50]"
                         >
-                          {tech}
+                          {item}
                         </span>
                       ))}
                     </div>
