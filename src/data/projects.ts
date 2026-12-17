@@ -9,15 +9,15 @@ export type ProjectCategory =
 export interface ProjectItem {
   id: string;
   title: string;
-  client: string;
+  industry: string;
   category: Exclude<ProjectCategory, "All">;
   year: string;
-  status: "Live" | "Deployed" | "Case Study";
+  status: "Solution Blueprint" | "Ready to Customize" | "Reference Architecture";
   tagline: string;
   description: string;
   challenge: string;
   solution: string;
-  impact: { label: string; value: string }[];
+  capabilities: { label: string; value: string }[];
   technologies: string[];
   liveUrl?: string;
   visualTheme: {
@@ -40,53 +40,53 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: "reboot-pos-cloud",
-    title: "NexaMart Multi-Branch POS",
-    client: "NexaMart Retail Chain",
+    title: "Multi-Branch Cloud POS Suite",
+    industry: "Retail, Supermarkets & Pharmacies",
     category: "POS & ERP",
     year: "2026",
-    status: "Deployed",
-    tagline: "Zero-downtime touchscreen POS syncing 14 retail branches in real time.",
+    status: "Ready to Customize",
+    tagline:
+      "Touchscreen Point of Sale engineered for rapid barcode checkout and real-time multi-branch inventory sync.",
     description:
-      "A lightning-fast retail Point of Sale and cloud inventory suite built with offline resilience, instant barcode billing, and live executive analytics.",
+      "An offline-resilient Point of Sale architecture designed for supermarkets, restaurants, and retail chains—combining sub-second billing, thermal receipt printing, and live profit dashboards.",
     challenge:
-      "The client struggled with slow legacy billing software, stock mismatches across branches, and lost sales whenever internet connectivity dropped.",
+      "Growing retail shops often struggle with slow legacy billing software, stock mismatches across outlets, and disrupted checkouts during internet drops.",
     solution:
-      "We engineered an offline-first POS terminal with sub-second barcode lookup, automated thermal receipt printing, and background cloud synchronization.",
-    impact: [
-      { label: "Checkout Speed", value: "3.2× Faster" },
-      { label: "Branches Synced", value: "14 Live" },
-      { label: "Stock Accuracy", value: "99.8%" },
+      "We architect an offline-first POS terminal with instant barcode lookup, cashier shift audits, automated stock alerts, and background cloud synchronization.",
+    capabilities: [
+      { label: "Checkout Mode", value: "Offline + Cloud" },
+      { label: "Hardware", value: "Barcode & Print" },
+      { label: "Scalability", value: "Multi-Branch" },
     ],
     technologies: ["Java", "React", "PostgreSQL", "Node.js"],
-    liveUrl: "https://rebootinnovations.com",
     visualTheme: {
       primary: "#0D203A",
       accent: "#0799A5",
-      badge: "POS TERMINAL v4.2",
+      badge: "POS TERMINAL SUITE",
       mockupType: "pos",
     },
   },
   {
     id: "swiftdrop-android",
-    title: "SwiftDrop Express Android App",
-    client: "SwiftDrop Logistics",
+    title: "On-Demand Delivery & Field Android App",
+    industry: "Logistics, Couriers & Service Teams",
     category: "Android Apps",
     year: "2026",
-    status: "Live",
-    tagline: "Real-time parcel booking, live GPS courier tracking & digital POD.",
+    status: "Solution Blueprint",
+    tagline:
+      "Dual customer & rider Android application with live GPS tracking, push notifications, and digital proof of delivery.",
     description:
-      "A sleek Flutter & Android application connecting customers and delivery riders with live map routing, push alerts, and instant cash/card settlement.",
+      "A smooth Flutter and native Android architecture connecting customers, dispatchers, and field agents with real-time map routing, automated WhatsApp status alerts, and cash/card settlement.",
     challenge:
-      "Manual phone bookings and lack of live parcel tracking caused high support call volumes and delayed last-mile deliveries.",
+      "Manual phone bookings and missing live tracking increase support workload and frustrate customers waiting for deliveries or field visits.",
     solution:
-      "Built a dual Customer + Rider Android suite with live GPS telemetry, automated WhatsApp status updates, and offline route caching.",
-    impact: [
-      { label: "Active Android Users", value: "18,000+" },
-      { label: "Support Calls", value: "-64%" },
-      { label: "Play Store Rating", value: "4.9 ★" },
+      "We build a clean 60fps Android suite with GPS telemetry, offline route caching, role-based rider dashboards, and Play Store publishing.",
+    capabilities: [
+      { label: "Performance", value: "60 FPS Native" },
+      { label: "Tracking", value: "Live GPS + Push" },
+      { label: "Delivery", value: "Play Store Ready" },
     ],
     technologies: ["Flutter", "Python", "Firebase", "Kotlin"],
-    liveUrl: "https://rebootinnovations.com",
     visualTheme: {
       primary: "#071222",
       accent: "#70C900",
@@ -96,25 +96,25 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "velora-commerce",
-    title: "Veltro Electronics E-Commerce",
-    client: "Veltro Smart Living",
+    title: "Omnichannel E-Commerce Storefront",
+    industry: "Retail, Fashion & Electronics",
     category: "E-Commerce",
     year: "2026",
-    status: "Live",
-    tagline: "Mobile-first storefront with live POS stock sync and 1-tap checkout.",
+    status: "Ready to Customize",
+    tagline:
+      "Mobile-first online storefront synced with warehouse/POS stock and streamlined 2-step checkout.",
     description:
-      "A high-converting Next.js e-commerce platform connected directly to warehouse inventory, complete with local payment gateways and instant order tracking.",
+      "A high-speed Next.js e-commerce platform tailored for mobile shoppers—supporting local & international payment gateways, instant product filtering, and automated WhatsApp order updates.",
     challenge:
-      "Their previous website loaded slowly on mobile phones and frequently oversold out-of-stock electronics during flash sales.",
+      "Generic template stores load slowly on mobile networks, create checkout friction, and frequently oversell items when online stock isn't synced with physical stores.",
     solution:
-      "Rebuilt the entire storefront with Next.js, instant Algolia-style filtering, real-time POS stock hooks, and a 2-step mobile checkout.",
-    impact: [
-      { label: "Mobile Conversion", value: "+142%" },
-      { label: "Page Load Time", value: "0.9s" },
-      { label: "Monthly Orders", value: "3,400+" },
+      "We engineer a server-rendered Next.js storefront with real-time inventory webhooks, SEO-rich product pages, and abandoned-cart recovery flows.",
+    capabilities: [
+      { label: "Checkout", value: "2-Step Mobile" },
+      { label: "Inventory", value: "Live POS Sync" },
+      { label: "Payments", value: "Local & Global" },
     ],
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    liveUrl: "https://rebootinnovations.com",
     visualTheme: {
       primary: "#142E50",
       accent: "#18C8D4",
@@ -124,24 +124,25 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "coreflow-erp",
-    title: "ApexGrid Enterprise ERP",
-    client: "ApexGrid Distributors",
+    title: "Unified Business ERP & Operations Hub",
+    industry: "Distributors, Clinics & SMEs",
     category: "POS & ERP",
-    year: "2025",
-    status: "Deployed",
-    tagline: "Unified Finance, HR, Payroll & Warehouse ERP for 200+ staff.",
+    year: "2026",
+    status: "Reference Architecture",
+    tagline:
+      "Centralized Finance, HR, Payroll, Procurement & Inventory ERP tailored around your exact approval workflows.",
     description:
-      "A custom business management platform replacing 6 disconnected spreadsheets with automated invoicing, approval flows, and real-time profit dashboards.",
+      "A modular cloud business management system that replaces fragmented spreadsheets with automated invoicing, role-based access control, and real-time executive KPI visibility.",
     challenge:
-      "Monthly financial closing took 11 days due to fragmented accounting, HR, and warehouse tools.",
+      "Disconnected spreadsheets across accounting, HR, and warehouses slow down monthly closing and introduce costly manual entry errors.",
     solution:
-      "Delivered a modular cloud ERP in Python & React with role-based permissions, automated tax summaries, and WhatsApp approval alerts.",
-    impact: [
-      { label: "Closing Time", value: "11d → 1d" },
-      { label: "Manual Errors", value: "-92%" },
-      { label: "Hours Saved / Wk", value: "120+ hrs" },
+      "We deliver a custom Python & React ERP tailored to your department workflows, complete with automated tax summaries, audit logs, and scheduled backups.",
+    capabilities: [
+      { label: "Modules", value: "Finance, HR, Stock" },
+      { label: "Security", value: "Role-Based RBAC" },
+      { label: "Reporting", value: "Live Executive KPI" },
     ],
-    technologies: ["Python", "React", "PostgreSQL", "JavaScript"],
+    technologies: ["Python", "React", "PostgreSQL", "TypeScript"],
     visualTheme: {
       primary: "#0B1B33",
       accent: "#70C900",
@@ -151,50 +152,51 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "solaris-corporate",
-    title: "Solaris Energy 3D Corporate Hub",
-    client: "Solaris Renewables",
+    title: "High-Conversion Corporate Flagship Website",
+    industry: "B2B Brands, Tech & Energy",
     category: "Websites",
     year: "2026",
-    status: "Live",
-    tagline: "Interactive 3D corporate website with live solar savings calculator.",
+    status: "Solution Blueprint",
+    tagline:
+      "Modern corporate web presence engineered for sub-second speed, high Google SEO, and instant lead capture.",
     description:
-      "A futuristic corporate web presence featuring interactive 3D visuals, instant WhatsApp quote routing, and top-ranking regional SEO architecture.",
+      "A high-impact Next.js brand website featuring crisp editorial UI, smart service quotation funnels, and direct WhatsApp & email lead routing.",
     challenge:
-      "The company needed a standout digital flagship that communicated engineering authority and generated qualified commercial leads.",
+      "Static template websites fail to differentiate ambitious brands or convert mobile visitors into qualified quotation inquiries.",
     solution:
-      "Crafted a high-speed Next.js + Three.js web experience with an interactive estimator and automated CRM lead capture.",
-    impact: [
-      { label: "Qualified Leads", value: "3.8× Growth" },
-      { label: "Lighthouse SEO", value: "100 / 100" },
-      { label: "Avg. Session", value: "3m 45s" },
+      "We combine conversion-focused UX architecture, strict Core Web Vitals optimization, structured JSON-LD SEO, and frictionless multi-channel lead capture.",
+    capabilities: [
+      { label: "Performance", value: "Sub-Second LCP" },
+      { label: "Technical SEO", value: "JSON-LD + SSR" },
+      { label: "Conversion", value: "Smart Quote + WA" },
     ],
-    technologies: ["Next.js", "Three.js", "React", "TypeScript"],
-    liveUrl: "https://rebootinnovations.com",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     visualTheme: {
       primary: "#071222",
       accent: "#0799A5",
-      badge: "3D WEB EXPERIENCE",
+      badge: "CORPORATE WEB HUB",
       mockupType: "web",
     },
   },
   {
     id: "growpulse-marketing",
-    title: "AuraMed 360° Digital Growth",
-    client: "AuraMed Clinics",
+    title: "Full-Funnel Digital Growth & Automation",
+    industry: "Clinics, Hospitality & Local SMEs",
     category: "Digital Marketing",
     year: "2026",
-    status: "Case Study",
-    tagline: "Full-funnel SEO, Meta/Google Ads & WhatsApp booking automation.",
+    status: "Ready to Customize",
+    tagline:
+      "Integrated SEO, Meta/Google Ad funnels, conversion tracking, and automated WhatsApp lead follow-up.",
     description:
-      "Combined technical SEO, targeted social ad funnels, and automated WhatsApp appointment reminders to scale patient bookings across 4 clinics.",
+      "A measurable growth system combining fast campaign landing pages, hyper-local SEO, precision Meta & Google Ads, and automated CRM/WhatsApp booking workflows.",
     challenge:
-      "High cost-per-lead on social ads and low organic search visibility against established competitors.",
+      "Businesses often waste ad spend driving traffic to slow pages with no conversion tracking or timely lead follow-up.",
     solution:
-      "Rebuilt landing pages for speed, launched hyper-local SEO + precision ad funnels, and wired instant WhatsApp booking flows.",
-    impact: [
-      { label: "Return on Ad Spend", value: "5.4× ROAS" },
-      { label: "Organic Traffic", value: "+285%" },
-      { label: "Cost Per Lead", value: "-48%" },
+      "We pair GA4 & Meta Pixel attribution with conversion-engineered landing pages and instant WhatsApp lead routing so every ad rupee is accounted for.",
+    capabilities: [
+      { label: "Acquisition", value: "SEO + Meta + Google" },
+      { label: "Tracking", value: "GA4 & Pixel Setup" },
+      { label: "Follow-Up", value: "WhatsApp Automation" },
     ],
     technologies: ["SEO", "Google Ads", "Meta Ads", "Automation"],
     visualTheme: {

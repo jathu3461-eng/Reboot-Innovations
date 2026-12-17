@@ -49,9 +49,9 @@ export const SERVICES: ServiceItem[] = [
     category: "Web & E-Commerce",
     tagline: "Futuristic, blazing-fast websites engineered to convert.",
     description:
-      "We craft high-impact corporate websites, interactive 3D web experiences, and conversion-focused landing pages built for desktop and mobile perfection.",
+      "We craft high-impact corporate websites, modern interactive web experiences, and conversion-focused landing pages built for desktop and mobile perfection.",
     features: [
-      "Custom 3D & interactive UI animations",
+      "Modern interactive UI & smooth micro-animations",
       "Mobile-first responsive architecture",
       "Technical SEO & Core Web Vitals optimization",
       "Modern Next.js, React & CMS integration",

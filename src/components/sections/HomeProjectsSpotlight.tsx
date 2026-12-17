@@ -20,13 +20,13 @@ export function HomeProjectsSpotlight() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold uppercase tracking-[0.2em] text-[#0799A5] mb-3">
               <Layers className="w-4 h-4" />
-              <span>// 03. Featured Portfolio</span>
+              <span>{"// 03. Solution Blueprints"}</span>
             </span>
             <h2 className="font-[family-name:var(--font-space-grotesk)] text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#142E50]">
-              High-Impact Digital Work
+              Engineered Reference Architectures
             </h2>
             <p className="mt-3 text-slate-600 text-base">
-              Real-world POS platforms, Android apps, e-commerce stores, and enterprise ERP systems built for speed and scale.
+              Explore our customizable POS platforms, Android mobile apps, e-commerce storefronts, and ERP architectures built for speed and scale.
             </p>
           </div>
           <Link
@@ -85,10 +85,10 @@ export function HomeProjectsSpotlight() {
                     </div>
 
                     <Link
-                      href="/projects"
+                      href={`/projects?project=${activeProject.id}`}
                       className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0799A5] to-[#70C900] px-5 py-2.5 text-xs font-bold text-[#071222] hover:shadow-lg transition-all"
                     >
-                      <span>Explore Case</span>
+                      <span>Explore Blueprint</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </Link>
                   </div>

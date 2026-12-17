@@ -4,6 +4,7 @@ import { HomeIntroAndServices } from "@/components/sections/HomeIntroAndServices
 import { HomeTechUniverse } from "@/components/sections/HomeTechUniverse";
 import { HomeProjectsSpotlight } from "@/components/sections/HomeProjectsSpotlight";
 import { HomeWhyAndCTA } from "@/components/sections/HomeWhyAndCTA";
+import { FaqSection } from "@/components/sections/FaqSection";
 
 export default function HomePage() {
   return (
@@ -14,6 +15,7 @@ export default function HomePage() {
       <HomeTechUniverse />
       <HomeProjectsSpotlight />
       <HomeWhyAndCTA />
+      <FaqSection />
     </>
   );
 }

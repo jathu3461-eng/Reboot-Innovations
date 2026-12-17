@@ -54,8 +54,8 @@ export function FloatingNavbar() {
           className={cn(
             "pointer-events-auto mx-auto max-w-6xl rounded-full transition-all duration-300 flex items-center justify-between px-3 sm:px-5",
             scrolled
-              ? "py-2 bg-[#071222]/88 backdrop-blur-xl border border-[#18C8D4]/25 shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
-              : "py-2.5 bg-[#0D203A]/72 backdrop-blur-xl border border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.28)]"
+              ? "py-2 bg-[#071222]/90 backdrop-blur-2xl border border-[#18C8D4]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_14px_44px_rgba(0,0,0,0.5)]"
+              : "py-2.5 bg-[#0D203A]/75 backdrop-blur-xl border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_32px_rgba(0,0,0,0.28)]"
           )}
         >
           {/* Official Brand Logo */}
@@ -105,10 +105,20 @@ export function FloatingNavbar() {
           </div>
 
           {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center gap-2.5">
+          <div className="hidden lg:flex items-center gap-2">
+            <a
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              title="Chat on WhatsApp"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/8 border border-white/15 text-[#70C900] hover:bg-[#70C900]/15 hover:border-[#70C900]/50 transition-all"
+            >
+              <MessageCircle className="w-4 h-4" />
+            </a>
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0799A5] to-[#70C900] px-5 py-2.5 text-sm font-bold text-[#071222] shadow-[0_0_24px_rgba(112,201,0,0.28)] hover:shadow-[0_0_32px_rgba(112,201,0,0.48)] transition-all duration-300 hover:scale-[1.02]"
+              className="btn-sheen group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0799A5] to-[#70C900] px-5 py-2.5 text-sm font-bold text-[#071222] shadow-[0_0_24px_rgba(112,201,0,0.28)] hover:shadow-[0_0_34px_rgba(112,201,0,0.5)] transition-all duration-300 hover:scale-[1.02]"
             >
               <span>Get a Quote</span>
               <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

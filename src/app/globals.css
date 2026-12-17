@@ -1,9 +1,6 @@
 @import "tailwindcss";
 
 :root {
-  --font-space-grotesk: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
-  --font-jakarta: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  --font-jetbrains-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
   --navy-primary: #142e50;
   --navy-obsidian: #071222;
   --navy-surface: #0d203a;
@@ -43,11 +40,35 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Global Accessible Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--teal-glow);
+  outline-offset: 2px;
+}
+
+/* Refined Brand Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #071222;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0799a5, #142e50);
+  border-radius: 999px;
+  border: 2px solid #071222;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #18c8d4, #70c900);
 }
 
 /* Signature Reboot Gradients */
 .text-reboot-gradient {
-  background: linear-gradient(135deg, #18c8d4 0%, #0799a5 40%, #70c900 100%);
+  background: linear-gradient(135deg, #18c8d4 0%, #0799a5 42%, #70c900 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -65,38 +86,74 @@ body {
 }
 
 .bg-deep-space {
-  background: radial-gradient(circle at 65% 32%, rgba(7, 153, 165, 0.2) 0%, rgba(20, 46, 80, 0.55) 35%, #071222 72%);
+  background:
+    radial-gradient(ellipse 70% 55% at 72% 28%, rgba(7, 153, 165, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 45% at 18% 82%, rgba(112, 201, 0, 0.08) 0%, transparent 60%),
+    linear-gradient(180deg, #09172b 0%, #071222 100%);
   background-color: #071222;
 }
 
 /* Architectural Circuit Grid */
 .bg-circuit-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(24, 200, 212, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 200, 212, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(24, 200, 212, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 200, 212, 0.055) 1px, transparent 1px);
+  background-size: 52px 52px;
 }
 
 .bg-circuit-grid-light {
   background-image:
-    linear-gradient(to right, rgba(20, 46, 80, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 46, 80, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(20, 46, 80, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 46, 80, 0.045) 1px, transparent 1px);
+  background-size: 52px 52px;
 }
 
-/* Glassmorphism Surfaces */
+/* Precision Glassmorphism Surfaces with Specular Top Rim */
 .glass-dark {
-  background: rgba(13, 32, 58, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(24, 200, 212, 0.16);
+  background: linear-gradient(
+    165deg,
+    rgba(16, 38, 68, 0.78) 0%,
+    rgba(8, 20, 38, 0.72) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(24, 200, 212, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px rgba(0, 0, 0, 0.32);
 }
 
 .glass-light {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(20, 46, 80, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 36px rgba(20, 46, 80, 0.06);
+}
+
+/* Luminous Button Sheen Sweep */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-sheen:hover::after {
+  transform: translateX(120%);
 }
 
 /* Marquee Ticker */
@@ -112,14 +169,14 @@ body {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 32s linear infinite;
+  animation: marquee 34s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Floating 3D Fallback Animation */
+/* Subtle Floating Animation */
 @keyframes float-slow {
   0%, 100% {
     transform: translateY(0px) rotate(0deg);
@@ -139,11 +196,11 @@ body {
     opacity: 0.7;
   }
   70% {
-    transform: scale(1.12);
+    transform: scale(1.14);
     opacity: 0;
   }
   100% {
-    transform: scale(1.12);
+    transform: scale(1.14);
     opacity: 0;
   }
 }
@@ -170,5 +227,8 @@ body {
   .animate-float-slow,
   .animate-pulse-ring {
     animation: none !important;
+  }
+  .btn-sheen::after {
+    display: none;
   }
 }

@@ -5,25 +5,51 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://rebootinnovations.com"
+).replace(/\/+$/, "");
+
 export const SITE_CONFIG = {
   name: "REBOOT INNOVATIONS",
   shortName: "REBOOT",
+  url: siteUrl,
   tagline: "Rebooting Ideas Into Intelligent Digital Reality",
   description:
-    "Premium technology company specializing in Website Design & Development, Digital Marketing, POS Systems, Android Mobile Apps, Custom Software, UI/UX, Business Automation, ERP, E-commerce, and IT Consulting.",
-  email: "hello@rebootinnovations.com",
-  phone: "+94 77 123 4567",
-  whatsappNumber: "94771234567",
+    "Full-spectrum technology startup engineering high-converting Websites, Digital Marketing, POS Systems, Android Mobile Apps, Custom Software, UI/UX, Business Automation, ERP, E-commerce, and IT Consulting.",
+  email:
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@rebootinnovations.com",
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+94 77 123 4567",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94771234567",
   whatsappMessage:
     "Hi REBOOT INNOVATIONS, I would like to discuss a project with your team.",
   location: "Colombo, Sri Lanka — Serving Clients Worldwide",
   hours: "Mon – Sat, 9:00 AM – 7:00 PM (IST)",
-  socials: {
-    facebook: "https://facebook.com",
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
-    github: "https://github.com",
-  },
+  socials: [
+    {
+      name: "LinkedIn",
+      href:
+        process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN ||
+        "https://linkedin.com/company/reboot-innovations",
+    },
+    {
+      name: "Facebook",
+      href:
+        process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK ||
+        "https://facebook.com/rebootinnovations",
+    },
+    {
+      name: "Instagram",
+      href:
+        process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM ||
+        "https://instagram.com/rebootinnovations",
+    },
+    {
+      name: "GitHub",
+      href:
+        process.env.NEXT_PUBLIC_SOCIAL_GITHUB ||
+        "https://github.com/reboot-innovations",
+    },
+  ],
 } as const;
 
 export function getWhatsAppUrl(customMessage?: string) {

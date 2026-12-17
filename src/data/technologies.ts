@@ -1,7 +1,7 @@
 export type TechCategory =
   | "All"
   | "Core Languages"
-  | "Frontend & 3D"
+  | "Frontend & UI"
   | "Mobile (Android)"
   | "Backend & Cloud"
   | "Growth & Data";
@@ -11,7 +11,7 @@ export interface TechItem {
   name: string;
   shortCode: string;
   category: Exclude<TechCategory, "All">;
-  featured3D: boolean;
+  featuredCore: boolean;
   accentHex: string;
   role: string;
   summary: string;
@@ -21,7 +21,7 @@ export interface TechItem {
 export const TECH_CATEGORIES: TechCategory[] = [
   "All",
   "Core Languages",
-  "Frontend & 3D",
+  "Frontend & UI",
   "Mobile (Android)",
   "Backend & Cloud",
   "Growth & Data",
@@ -33,7 +33,7 @@ export const TECHNOLOGIES: TechItem[] = [
     name: "Python",
     shortCode: "PY",
     category: "Core Languages",
-    featured3D: true,
+    featuredCore: true,
     accentHex: "#70C900",
     role: "Automation, AI & Backend APIs",
     summary:
@@ -45,7 +45,7 @@ export const TECHNOLOGIES: TechItem[] = [
     name: "Java",
     shortCode: "JV",
     category: "Core Languages",
-    featured3D: true,
+    featuredCore: true,
     accentHex: "#0799A5",
     role: "Enterprise ERP, POS & Android",
     summary:
@@ -57,31 +57,31 @@ export const TECHNOLOGIES: TechItem[] = [
     name: "JavaScript",
     shortCode: "JS",
     category: "Core Languages",
-    featured3D: true,
+    featuredCore: true,
     accentHex: "#70C900",
     role: "Full-Stack Interactive Web",
     summary:
-      "The core engine driving responsive web applications, real-time dashboards, and smooth browser-based 3D experiences.",
+      "The core engine driving responsive web applications, real-time dashboards, and smooth interactive user interfaces.",
     usedFor: ["Web Development", "E-Commerce", "Interactive UI"],
   },
   {
     id: "react",
     name: "React",
     shortCode: "RE",
-    category: "Frontend & 3D",
-    featured3D: true,
+    category: "Frontend & UI",
+    featuredCore: true,
     accentHex: "#18C8D4",
-    role: "Modern Web UI & 3D Interfaces",
+    role: "Modern Web UI & Dashboards",
     summary:
-      "Enables modular, ultra-responsive interfaces, interactive POS web terminals, and React Three Fiber 3D showcases.",
-    usedFor: ["Corporate Websites", "SaaS Dashboards", "3D Web Apps"],
+      "Enables modular, ultra-responsive interfaces, interactive POS web terminals, and scalable enterprise dashboards.",
+    usedFor: ["Corporate Websites", "SaaS Dashboards", "POS Terminals"],
   },
   {
     id: "flutter",
     name: "Flutter",
     shortCode: "FL",
     category: "Mobile (Android)",
-    featured3D: true,
+    featuredCore: true,
     accentHex: "#0799A5",
     role: "High-Speed Android & Cross-Platform Apps",
     summary:
@@ -92,8 +92,8 @@ export const TECHNOLOGIES: TechItem[] = [
     id: "nextjs",
     name: "Next.js",
     shortCode: "NX",
-    category: "Frontend & 3D",
-    featured3D: false,
+    category: "Frontend & UI",
+    featuredCore: false,
     accentHex: "#18C8D4",
     role: "SEO-First Full-Stack Framework",
     summary:
@@ -105,7 +105,7 @@ export const TECHNOLOGIES: TechItem[] = [
     name: "TypeScript",
     shortCode: "TS",
     category: "Core Languages",
-    featured3D: false,
+    featuredCore: false,
     accentHex: "#0799A5",
     role: "Type-Safe Engineering",
     summary:
@@ -113,23 +113,23 @@ export const TECHNOLOGIES: TechItem[] = [
     usedFor: ["Custom Software", "ERP Systems", "Web Apps"],
   },
   {
-    id: "threejs",
-    name: "Three.js & WebGL",
-    shortCode: "3D",
-    category: "Frontend & 3D",
-    featured3D: false,
+    id: "tailwind-motion",
+    name: "Tailwind & Motion UI",
+    shortCode: "UI",
+    category: "Frontend & UI",
+    featuredCore: false,
     accentHex: "#70C900",
-    role: "Spatial 3D Web Experiences",
+    role: "Design Systems & Micro-Interactions",
     summary:
-      "GPU-accelerated 3D scenes, floating brand visuals, and interactive product showcases tuned for desktop and mobile.",
-    usedFor: ["3D Brand Sites", "Interactive Showcases", "UI/UX"],
+      "Precision responsive design systems and smooth GPU-composited transitions tailored for desktop and mobile clarity.",
+    usedFor: ["Brand Websites", "Design Systems", "UI/UX"],
   },
   {
     id: "kotlin",
     name: "Kotlin",
     shortCode: "KT",
     category: "Mobile (Android)",
-    featured3D: false,
+    featuredCore: false,
     accentHex: "#70C900",
     role: "Modern Native Android",
     summary:
@@ -141,7 +141,7 @@ export const TECHNOLOGIES: TechItem[] = [
     name: "Node.js",
     shortCode: "ND",
     category: "Backend & Cloud",
-    featured3D: false,
+    featuredCore: false,
     accentHex: "#70C900",
     role: "Real-Time APIs & Microservices",
     summary:
@@ -153,7 +153,7 @@ export const TECHNOLOGIES: TechItem[] = [
     name: "PostgreSQL & Cloud",
     shortCode: "DB",
     category: "Backend & Cloud",
-    featured3D: false,
+    featuredCore: false,
     accentHex: "#0799A5",
     role: "Enterprise Data Integrity",
     summary:
@@ -165,7 +165,7 @@ export const TECHNOLOGIES: TechItem[] = [
     name: "Meta, Google & SEO Suite",
     shortCode: "DM",
     category: "Growth & Data",
-    featured3D: false,
+    featuredCore: false,
     accentHex: "#70C900",
     role: "Performance Marketing & Analytics",
     summary:

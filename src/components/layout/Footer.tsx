@@ -14,7 +14,7 @@ const QUICK_LINKS = [
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Technologies", href: "/technologies" },
-  { label: "Projects", href: "/projects" },
+  { label: "Solutions & Work", href: "/projects" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -74,11 +74,26 @@ export function Footer() {
           <div className="space-y-4">
             <BrandLogo size={46} variant="dark" />
             <p className="text-sm text-slate-400 leading-relaxed">
-              Future-ready digital engineering for modern businesses — from 3D web experiences and Android apps to POS systems, ERP, and growth marketing.
+              Future-ready digital engineering for ambitious businesses — from high-converting websites and Android apps to POS systems, ERP, and growth marketing.
             </p>
             <div className="inline-flex items-center gap-2 rounded-full bg-[#70C900]/10 border border-[#70C900]/30 px-3.5 py-1.5 text-xs font-[family-name:var(--font-jetbrains-mono)] text-[#70C900]">
               <span className="w-2 h-2 rounded-full bg-[#70C900]" />
               <span>Available for New Projects</span>
+            </div>
+
+            {/* Social Links */}
+            <div className="flex flex-wrap gap-2 pt-1">
+              {SITE_CONFIG.socials.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-white/5 border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-[#18C8D4]/50 hover:text-white transition-colors"
+                >
+                  {social.name}
+                </a>
+              ))}
             </div>
           </div>
 
@@ -148,12 +163,28 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.</p>
-          <p className="font-[family-name:var(--font-jetbrains-mono)] text-slate-400">
-            Engineered with Precision • Navy • Lime • Teal
+        {/* Bottom Copyright & Legal */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <p>
+            © {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
           </p>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link
+              href="/privacy"
+              className="hover:text-[#70C900] transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/terms"
+              className="hover:text-[#70C900] transition-colors"
+            >
+              Terms of Service
+            </Link>
+            <span className="font-[family-name:var(--font-jetbrains-mono)] text-slate-500">
+              Colombo, Sri Lanka • Global Delivery
+            </span>
+          </div>
         </div>
       </div>
     </footer>
