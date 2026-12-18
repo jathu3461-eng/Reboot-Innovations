@@ -129,19 +129,18 @@ function ContactFormContent() {
 
   return (
     <div className="bg-[#F3F8FC] min-h-screen">
-      {/* Dark Hero */}
-      <section className="relative bg-deep-space bg-circuit-grid-dark pt-32 pb-16 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-4">
+      {/* Compact Dark Hero */}
+      <section className="relative bg-deep-space bg-circuit-grid-dark pt-28 pb-12 sm:pt-32 sm:pb-14 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-3">
           <span className="inline-block font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold uppercase tracking-[0.2em] text-[#70C900]">
             {"// Contact & Quotation"}
           </span>
-          <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight max-w-4xl leading-[1.08]">
+          <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl sm:text-5xl font-bold tracking-tight max-w-3xl leading-[1.08]">
             Let&apos;s Build Your Next{" "}
             <span className="text-reboot-gradient">Digital Breakthrough.</span>
           </h1>
-          <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-            Select the services you need, tell us about your goals, or tap WhatsApp for an
-            instant conversation with our engineering team.
+          <p className="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
+            Request a free quotation below or message us directly on WhatsApp for a fast reply.
           </p>
         </div>
       </section>
@@ -341,7 +340,7 @@ function ContactFormContent() {
                   </div>
 
                   {/* Interactive Multi-Select Service Pills */}
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {SERVICES.map((service) => {
                       const active = selectedServices.includes(service.title);
                       return (
@@ -350,7 +349,7 @@ function ContactFormContent() {
                           type="button"
                           onClick={() => toggleService(service.title)}
                           aria-pressed={active}
-                          className={`min-h-[40px] px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
+                          className={`min-h-[38px] px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
                             active
                               ? "bg-[#142E50] text-white border-[#142E50] shadow-sm"
                               : "bg-[#F3F8FC] text-[#142E50] border-[#142E50]/12 hover:border-[#0799A5]"
@@ -361,53 +360,6 @@ function ContactFormContent() {
                         </button>
                       );
                     })}
-                  </div>
-
-                  {/* Budget & Timeline Qualification Pills */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                    <div>
-                      <span className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
-                        Estimated Budget
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {BUDGET_OPTIONS.map((opt) => (
-                          <button
-                            key={opt}
-                            type="button"
-                            onClick={() => setBudget(opt)}
-                            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
-                              budget === opt
-                                ? "bg-[#0799A5] text-white border-[#0799A5]"
-                                : "bg-[#F8FBFD] text-[#142E50] border-slate-200 hover:border-[#0799A5]"
-                            }`}
-                          >
-                            {opt}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <span className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
-                        Target Timeline
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {TIMELINE_OPTIONS.map((opt) => (
-                          <button
-                            key={opt}
-                            type="button"
-                            onClick={() => setTimeline(opt)}
-                            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
-                              timeline === opt
-                                ? "bg-[#0799A5] text-white border-[#0799A5]"
-                                : "bg-[#F8FBFD] text-[#142E50] border-slate-200 hover:border-[#0799A5]"
-                            }`}
-                          >
-                            {opt}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -457,7 +409,7 @@ function ContactFormContent() {
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+94 77 ..."
+                        placeholder="+94 70 ..."
                         className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-[#F8FBFD] px-4 text-sm text-[#142E50] focus:border-[#0799A5] focus:outline-none focus:ring-2 focus:ring-[#0799A5]/20"
                       />
                     </div>
@@ -476,6 +428,46 @@ function ContactFormContent() {
                         placeholder="Your company name"
                         className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-[#F8FBFD] px-4 text-sm text-[#142E50] focus:border-[#0799A5] focus:outline-none focus:ring-2 focus:ring-[#0799A5]/20"
                       />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="budget"
+                        className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
+                      >
+                        Estimated Budget
+                      </label>
+                      <select
+                        id="budget"
+                        value={budget}
+                        onChange={(e) => setBudget(e.target.value)}
+                        className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-[#F8FBFD] px-4 text-sm text-[#142E50] focus:border-[#0799A5] focus:outline-none focus:ring-2 focus:ring-[#0799A5]/20"
+                      >
+                        {BUDGET_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="timeline"
+                        className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
+                      >
+                        Target Timeline
+                      </label>
+                      <select
+                        id="timeline"
+                        value={timeline}
+                        onChange={(e) => setTimeline(e.target.value)}
+                        className="w-full min-h-[48px] rounded-xl border border-slate-300 bg-[#F8FBFD] px-4 text-sm text-[#142E50] focus:border-[#0799A5] focus:outline-none focus:ring-2 focus:ring-[#0799A5]/20"
+                      >
+                        {TIMELINE_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                   </div>
 

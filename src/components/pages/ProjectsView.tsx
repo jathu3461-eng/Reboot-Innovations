@@ -51,19 +51,19 @@ function ProjectsContent() {
 
   return (
     <div className="bg-[#F3F8FC] min-h-screen">
-      {/* Header */}
-      <section className="relative bg-deep-space bg-circuit-grid-dark pt-32 pb-16 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+      {/* Compact Header */}
+      <section className="relative bg-deep-space bg-circuit-grid-dark pt-28 pb-12 sm:pt-32 sm:pb-14 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-5">
           <span className="inline-block font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold uppercase tracking-[0.2em] text-[#70C900]">
             {"// Solution Blueprints & Work"}
           </span>
-          <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight max-w-4xl leading-[1.08]">
+          <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl sm:text-5xl font-bold tracking-tight max-w-3xl leading-[1.08]">
             Engineered for{" "}
             <span className="text-reboot-gradient">Real-World Impact.</span>
           </h1>
-          <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-            Explore our ready-to-customize POS architectures, Android mobile app blueprints,
-            e-commerce storefronts, ERP hubs, corporate websites, and digital marketing systems.
+          <p className="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
+            Customizable POS, Android apps, e-commerce, ERP, websites, and growth systems
+            tailored around your business.
           </p>
 
           <div className="flex flex-wrap gap-2.5 pt-2">
@@ -123,15 +123,15 @@ function ProjectsContent() {
                         {project.year}
                       </span>
                     </div>
-                    <h2 className="font-[family-name:var(--font-space-grotesk)] text-xl font-bold text-[#142E50]">
+                    <h2 className="font-[family-name:var(--font-space-grotesk)] text-lg sm:text-xl font-bold text-[#142E50]">
                       {project.title}
                     </h2>
-                    <p className="text-sm text-slate-600 leading-relaxed">
-                      {project.description}
+                    <p className="text-sm text-slate-600 leading-relaxed line-clamp-2">
+                      {project.tagline}
                     </p>
 
-                    <div className="flex flex-wrap gap-1.5 pt-2">
-                      {project.highlights.map((item) => (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {project.highlights.slice(0, 3).map((item) => (
                         <span
                           key={item}
                           className="rounded-full bg-[#F3F8FC] border border-[#142E50]/10 px-2.5 py-1 font-[family-name:var(--font-jetbrains-mono)] text-[10px] font-semibold text-[#142E50]"

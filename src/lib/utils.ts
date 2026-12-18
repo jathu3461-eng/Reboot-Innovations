@@ -18,8 +18,8 @@ export const SITE_CONFIG = {
     "Full-spectrum technology startup engineering high-converting Websites, Digital Marketing, POS Systems, Android Mobile Apps, Custom Software, UI/UX, Business Automation, ERP, E-commerce, and IT Consulting.",
   email:
     process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@rebootinnovations.com",
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+94 77 123 4567",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94771234567",
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+94 70 400 2026",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "94704002026",
   whatsappMessage:
     "Hi REBOOT INNOVATIONS, I would like to discuss a project with your team.",
   location: "Colombo, Sri Lanka — Serving Clients Worldwide",

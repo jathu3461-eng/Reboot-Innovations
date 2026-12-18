@@ -1,13 +1,8 @@
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-} from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { SITE_CONFIG, getWhatsAppUrl } from "@/lib/utils";
+import { FooterCtaBanner } from "@/components/layout/FooterCtaBanner";
+import { SITE_CONFIG } from "@/lib/utils";
 
 const QUICK_LINKS = [
   { label: "Home", href: "/" },
@@ -36,36 +31,8 @@ export function Footer() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-10">
-        {/* Top Conversion Banner */}
-        <div className="rounded-3xl glass-dark p-6 sm:p-8 mb-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-xl">
-            <span className="inline-flex items-center gap-2 text-xs font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-widest text-[#70C900]">
-              <span className="w-2 h-2 rounded-full bg-[#70C900] animate-pulse" />
-              Ready to Launch?
-            </span>
-            <h2 className="font-[family-name:var(--font-space-grotesk)] text-2xl sm:text-3xl font-bold text-white">
-              Have a project in mind? Let&apos;s build it together.
-            </h2>
-          </div>
-          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
-            <Link
-              href="/contact"
-              className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0799A5] to-[#70C900] px-6 py-3.5 text-sm font-bold text-[#071222] hover:shadow-[0_0_28px_rgba(112,201,0,0.45)] transition-all"
-            >
-              <span>Request a Quote</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-            <a
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 rounded-full bg-white/10 border border-white/15 px-5 py-3.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
-            >
-              <MessageCircle className="w-4 h-4 text-[#70C900]" />
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </div>
+        {/* Context-Aware Conversion Banner (hidden on /contact) */}
+        <FooterCtaBanner />
 
         {/* 4-Column Footer Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">

@@ -18,75 +18,53 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
     id: "fixed-scope",
     badge: "MOST POPULAR",
     title: "Fixed-Scope Delivery",
-    idealFor: "Corporate Websites, POS Deployments & E-Commerce Stores",
+    idealFor: "Websites, POS & E-Commerce",
     summary:
-      "Clear requirements, transparent milestone pricing, and guaranteed delivery dates with zero surprise billing.",
-    highlights: [
-      "Detailed technical proposal & timeline upfront",
-      "Milestone-based payment schedule",
-      "Full source code & deployment handover",
-    ],
+      "Clear requirements, transparent milestone pricing, and guaranteed launch dates.",
+    highlights: ["Itemized proposal upfront", "Full code & asset handover"],
     accent: "teal",
   },
   {
     id: "mvp-sprint",
     badge: "FOR STARTUPS",
     title: "Rapid MVP Sprint",
-    idealFor: "Android Apps, SaaS Prototypes & Custom Software",
+    idealFor: "Android Apps & Custom Software",
     summary:
-      "Go from concept to a launch-ready product in 4–8 weeks with weekly demos and agile feature prioritization.",
-    highlights: [
-      "Interactive UI/UX prototype before coding",
-      "Weekly live progress builds & reviews",
-      "Scalable architecture ready for Version 2",
-    ],
+      "Go from idea to a launch-ready product in 4–8 weeks with weekly live demos.",
+    highlights: ["Interactive prototype first", "Built to scale for Version 2"],
     accent: "lime",
   },
   {
     id: "growth-retainer",
     badge: "ONGOING GROWTH",
-    title: "Growth & Tech Support Retainer",
-    idealFor: "Digital Marketing, SEO & Mission-Critical Systems",
+    title: "Growth & Support Plan",
+    idealFor: "Digital Marketing & Maintenance",
     summary:
-      "Continuous campaign optimization, proactive cloud monitoring, security updates, and priority WhatsApp support.",
-    highlights: [
-      "Monthly performance & ROI reporting",
-      "Continuous SEO, Meta & Google Ads tuning",
-      "Dedicated SLA-backed maintenance & backups",
-    ],
+      "Monthly SEO & ad campaign optimization, security updates, and priority WhatsApp care.",
+    highlights: ["Monthly ROI & lead reports", "Proactive backups & uptime care"],
     accent: "teal",
   },
 ];
 
 export const FAQS: FaqItem[] = [
   {
-    question: "How long does it take to build a website, POS system, or Android app?",
+    question: "How long does a typical project take?",
     answer:
-      "A high-impact corporate website typically takes 2–4 weeks. Ready-to-customize POS systems can be deployed in 1–2 weeks (including hardware setup and staff training). Custom Android apps and ERP platforms range from 5–12 weeks depending on integrations, delivered in weekly milestones.",
+      "Corporate websites take 2–4 weeks, POS deployments take 1–2 weeks (with staff training), and custom Android apps or ERP systems take 5–12 weeks delivered in clear weekly milestones.",
   },
   {
-    question: "Do we own 100% of the source code, domain, and accounts?",
+    question: "Do we own 100% of our website, app, and accounts?",
     answer:
-      "Yes. Once project milestones are completed, you retain full ownership of your custom source code, domain name, cloud hosting, Google Play Console account, and ad accounts. No vendor lock-in.",
+      "Yes. Upon project completion, you have full ownership of your domain, hosting, custom code, Google Play Console account, and ad accounts—with zero vendor lock-in.",
   },
   {
-    question: "Will our POS system keep working if the internet disconnects?",
+    question: "Will the POS system keep working without internet?",
     answer:
-      "Yes. Our POS architecture is designed to handle offline billing smoothly and synchronize sales, stock updates, and reports automatically as soon as connectivity returns.",
+      "Yes. Our POS handles offline billing and barcode printing smoothly, then syncs sales and stock reports to the cloud automatically once internet returns.",
   },
   {
-    question: "How does pricing work for a new business or startup?",
+    question: "How does pricing and post-launch support work?",
     answer:
-      "Every project starts with a free discovery call and a transparent, itemized quotation. We structure payments around clear milestones (Discovery & Design, Core Build, QA & Launch) so you only pay as real progress is delivered.",
-  },
-  {
-    question: "Do you provide support and digital marketing after launch?",
-    answer:
-      "Absolutely. We offer ongoing technical maintenance, server/cloud monitoring, staff training, and full-funnel Digital Marketing (SEO, Google Ads, Meta Ads, and WhatsApp lead automation) to help your launch generate consistent revenue.",
-  },
-  {
-    question: "Can you work with clients outside Colombo or internationally?",
-    answer:
-      "Yes. While we are based in Colombo, Sri Lanka, we work seamlessly with clients across the island and internationally via WhatsApp, video calls, shared staging links, and cloud deployments.",
+      "Every project starts with a free consultation and a clear milestone quotation. After launch, we stay available via WhatsApp for ongoing technical support and digital marketing growth.",
   },
 ];

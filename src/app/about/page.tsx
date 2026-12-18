@@ -68,34 +68,34 @@ const APPROACH = [
 export default function AboutPage() {
   return (
     <div className="bg-white">
-      {/* Dark Hero Banner */}
-      <section className="relative bg-deep-space bg-circuit-grid-dark pt-32 pb-20 text-white overflow-hidden">
+      {/* Compact Dark Hero Banner */}
+      <section className="relative bg-deep-space bg-circuit-grid-dark pt-28 pb-14 sm:pt-32 sm:pb-16 text-white overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
               <span className="inline-block font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold uppercase tracking-[0.2em] text-[#70C900]">
                 {"// About REBOOT INNOVATIONS"}
               </span>
-              <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08]">
+              <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08]">
                 Rebooting How Businesses{" "}
                 <span className="text-reboot-gradient">Grow with Technology.</span>
               </h1>
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
                 REBOOT INNOVATIONS is a full-service technology studio uniting software engineers,
-                UI/UX web designers, Android developers, and digital marketing strategists to transform
+                UI/UX designers, Android developers, and digital growth strategists to turn
                 ambitious ideas into reliable digital products.
               </p>
             </div>
 
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="rounded-3xl glass-dark p-8 flex flex-col items-center text-center gap-4 border border-[#18C8D4]/30 max-w-sm w-full">
-                <BrandLogo size={110} showWordmark={false} />
+            <div className="hidden lg:flex lg:col-span-5 justify-end">
+              <div className="rounded-3xl glass-dark p-7 flex flex-col items-center text-center gap-3.5 border border-[#18C8D4]/30 max-w-xs w-full">
+                <BrandLogo size={92} showWordmark={false} />
                 <div>
-                  <div className="font-[family-name:var(--font-space-grotesk)] text-xl font-extrabold tracking-wide text-white">
+                  <div className="font-[family-name:var(--font-space-grotesk)] text-lg font-extrabold tracking-wide text-white">
                     REBOOT INNOVATIONS
                   </div>
-                  <p className="mt-1 font-[family-name:var(--font-jetbrains-mono)] text-xs text-[#18C8D4]">
-                    Web • Mobile • POS • ERP • Marketing
+                  <p className="mt-1 font-[family-name:var(--font-jetbrains-mono)] text-[11px] text-[#18C8D4]">
+                    Web • Mobile • POS • ERP • Growth
                   </p>
                 </div>
               </div>
@@ -105,7 +105,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-20 bg-[#F3F8FC]">
+      <section className="py-14 sm:py-16 bg-[#F3F8FC]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <TiltCard glowColor="teal" className="p-8 space-y-4">
@@ -146,7 +146,7 @@ export default function AboutPage() {
       </section>
 
       {/* Core Values */}
-      <section className="py-20 bg-white">
+      <section className="py-14 sm:py-16 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <span className="font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold uppercase tracking-[0.2em] text-[#0799A5]">
@@ -179,7 +179,7 @@ export default function AboutPage() {
       </section>
 
       {/* Our Approach to Technology */}
-      <section className="py-20 bg-[#071222] bg-circuit-grid-dark text-white">
+      <section className="py-14 sm:py-18 bg-[#071222] bg-circuit-grid-dark text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">

@@ -264,7 +264,7 @@ export function ProjectMockup({ project }: { project: ProjectItem }) {
   const hostSlug = project.id.replace(/[^a-z0-9-]/gi, "").toLowerCase();
 
   return (
-    <div className="relative w-full h-full min-h-[250px] sm:min-h-[296px] rounded-2xl overflow-hidden bg-gradient-to-br from-[#071222] via-[#142E50] to-[#0A1A30] p-5 flex flex-col justify-between border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+    <div className="relative w-full h-full min-h-[220px] sm:min-h-[256px] rounded-2xl overflow-hidden bg-gradient-to-br from-[#071222] via-[#142E50] to-[#0A1A30] p-4 sm:p-5 flex flex-col justify-between border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
       {/* Circuit Grid & Ambient Glow */}
       <div className="pointer-events-none absolute inset-0 bg-circuit-grid-dark opacity-75" />
       <div
