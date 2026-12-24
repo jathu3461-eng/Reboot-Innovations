@@ -54,7 +54,7 @@ export function SmoothScrollProvider({
       const target = document.querySelector<HTMLElement>(hash);
       if (target) {
         e.preventDefault();
-        lenis.scrollTo(target, { offset: hash === "#home" ? 0 : -72, duration: 1.1 });
+        lenis.scrollTo(target, { offset: 0, duration: 1.05 });
         window.history.replaceState(null, "", hash);
       }
     };
@@ -67,7 +67,7 @@ export function SmoothScrollProvider({
       if (initialTarget) {
         setTimeout(() => {
           lenis.scrollTo(initialTarget, {
-            offset: window.location.hash === "#home" ? 0 : -72,
+            offset: 0,
             duration: 0.9,
           });
         }, 120);

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   CheckCircle2,
@@ -29,6 +29,7 @@ import {
   validateContactForm,
 } from "@/lib/contactValidation";
 import { submitContactInquiry } from "@/lib/submitContactInquiry";
+import { ContactWorldMapBackground } from "@/components/three/ContactWorldMapBackground";
 
 const WHY_ITEMS = [
   {
@@ -62,6 +63,7 @@ const WHY_ITEMS = [
 ];
 
 export function HomeWhyAndCTA() {
+  const contactSectionRef = useRef<HTMLElement>(null);
   const [selectedServices, setSelectedServices] = useState<string[]>([
     "Website Design & Development",
   ]);
@@ -207,25 +209,19 @@ export function HomeWhyAndCTA() {
       </section>
 
       {/* ============================================================
-          FUTURISTIC CONTACT SECTION
+          FUTURISTIC CONTACT SECTION WITH INTERACTIVE 3D WORLD MAP
          ============================================================ */}
       <section
         id="contact"
-        className="relative bg-cosmos bg-circuit-grid-dark py-24 sm:py-32 overflow-hidden border-t border-cyan-400/15"
+        ref={contactSectionRef}
+        className="relative min-h-dvh flex flex-col justify-center bg-cosmos pt-24 pb-16 sm:pt-28 sm:pb-20 overflow-hidden border-t border-cyan-400/15"
       >
-        {/* Animated Volumetric Aurora Orbs */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/4 w-[560px] h-[560px] rounded-full bg-blue-600/18 blur-[150px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 right-1/4 w-[520px] h-[520px] rounded-full bg-violet-600/18 blur-[150px]"
-        />
+        {/* Interactive 3D World Map Background (Dark & Light Mode Adaptive) */}
+        <ContactWorldMapBackground containerRef={contactSectionRef} />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Giant Animated CTA Heading */}
-          <div className="text-center max-w-4xl mx-auto mb-16 space-y-5">
+          <div className="text-center max-w-4xl mx-auto mb-10 space-y-4">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.05] backdrop-blur-xl border border-cyan-400/30 px-4 py-1.5 font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
               <span className="w-2 h-2 rounded-full bg-[#70C900] animate-pulse" />
               <span>// 06. Initiate Your Digital Reboot</span>

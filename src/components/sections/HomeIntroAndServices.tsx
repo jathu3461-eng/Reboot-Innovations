@@ -146,7 +146,7 @@ export function HomeIntroAndServices() {
       <section
         id="about"
         ref={aboutRef}
-        className="relative bg-[#040915] py-24 sm:py-32 overflow-hidden"
+        className="relative min-h-dvh flex flex-col justify-center bg-[#040915] pt-24 pb-14 sm:pt-28 sm:pb-16 overflow-hidden"
       >
         {/* Ambient Volumetric Lights */}
         <div
@@ -166,7 +166,7 @@ export function HomeIntroAndServices() {
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Editorial Intro Header */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
             <div className="lg:col-span-8 space-y-5">
               <span className="about-reveal inline-flex items-center gap-2 rounded-full bg-cyan-400/10 border border-cyan-400/25 px-3.5 py-1 font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
                 <Sparkles className="w-3.5 h-3.5 text-[#70C900]" />
@@ -197,7 +197,7 @@ export function HomeIntroAndServices() {
           </div>
 
           {/* Interactive Storytelling Mission & Vision Split */}
-          <div className="about-reveal grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div className="about-reveal grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
             <TiltCard glowColor="cyan" className="p-7 sm:p-8 space-y-4">
               <div className="flex items-center justify-between">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/25 to-blue-600/25 border border-cyan-400/40 text-cyan-300 flex items-center justify-center shadow-[0_0_24px_rgba(34,211,238,0.22)]">
@@ -238,7 +238,7 @@ export function HomeIntroAndServices() {
           </div>
 
           {/* 3 Interactive Storytelling Pillars */}
-          <div className="about-reveal grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <div className="about-reveal grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
             {STORY_PILLARS.map((p) => (
               <TiltCard key={p.title} glowColor={p.glow} className="p-6 sm:p-7">
                 <div className="flex items-center justify-between mb-5">
@@ -285,7 +285,7 @@ export function HomeIntroAndServices() {
          ============================================================ */}
       <section
         id="services"
-        className="relative bg-deep-space bg-circuit-grid-dark py-24 sm:py-32 overflow-hidden border-t border-white/5"
+        className="relative min-h-dvh flex flex-col justify-center bg-deep-space bg-circuit-grid-dark pt-24 pb-16 sm:pt-28 sm:pb-20 overflow-hidden border-t border-white/5"
       >
         <div
           aria-hidden="true"

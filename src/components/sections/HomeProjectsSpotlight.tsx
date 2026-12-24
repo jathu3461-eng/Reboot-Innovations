@@ -19,7 +19,7 @@ export function HomeProjectsSpotlight() {
   return (
     <section
       id="projects"
-      className="relative bg-[#040915] py-24 sm:py-32 overflow-hidden border-t border-white/5"
+      className="relative min-h-dvh flex flex-col justify-center bg-[#040915] pt-24 pb-16 sm:pt-28 sm:pb-20 overflow-hidden border-t border-white/5"
     >
       {/* Ambient Lighting */}
       <div
@@ -32,7 +32,7 @@ export function HomeProjectsSpotlight() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12">
+        <div className="mb-8">
           <div className="max-w-2xl space-y-4">
             <span className="inline-flex items-center gap-2 font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold uppercase tracking-[0.2em] text-[#70C900]">
               <Layers className="w-4 h-4 text-cyan-400" />

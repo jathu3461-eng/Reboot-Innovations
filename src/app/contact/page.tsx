@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   CheckCircle2,
@@ -24,8 +24,10 @@ import {
   validateContactForm,
 } from "@/lib/contactValidation";
 import { submitContactInquiry } from "@/lib/submitContactInquiry";
+import { ContactWorldMapBackground } from "@/components/three/ContactWorldMapBackground";
 
 function ContactFormContent() {
+  const contactSectionRef = useRef<HTMLElement>(null);
   const searchParams = useSearchParams();
   const [selectedServices, setSelectedServices] = useState<string[]>([
     "Website Design & Development",
@@ -155,9 +157,13 @@ function ContactFormContent() {
         </div>
       </section>
 
-      {/* Main Split Contact Panel */}
-      <section className="py-16 sm:py-24 bg-[#040915] border-t border-white/5">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Main Split Contact Panel with Interactive 3D World Map Background */}
+      <section
+        ref={contactSectionRef}
+        className="relative py-16 sm:py-24 bg-[#040915] border-t border-white/5 overflow-hidden"
+      >
+        <ContactWorldMapBackground containerRef={contactSectionRef} />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Direct Channels */}
             <div className="lg:col-span-5 space-y-5">

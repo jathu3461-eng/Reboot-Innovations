@@ -18,7 +18,7 @@ export function HomeTechUniverse() {
   return (
     <section
       id="technologies"
-      className="relative bg-[#030712] bg-circuit-grid-dark py-24 sm:py-32 overflow-hidden text-white border-t border-white/5"
+      className="relative min-h-dvh flex flex-col justify-center bg-[#030712] bg-circuit-grid-dark pt-24 pb-16 sm:pt-28 sm:pb-20 overflow-hidden text-white border-t border-white/5"
     >
       {/* Ambient Electric Blue & Violet Glows */}
       <div
