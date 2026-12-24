@@ -1099,6 +1099,12 @@ html.light textarea:focus {
   box-shadow: 0 0 0 3px rgba(7, 153, 165, 0.16) !important;
 }
 
+html.light input[aria-invalid="true"],
+html.light textarea[aria-invalid="true"] {
+  border-color: #e11d48 !important;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14) !important;
+}
+
 /* WhatsApp Highlighted Card in Light Mode */
 html.light .bg-\[\#70C900\]\/10 {
   background-color: rgba(112, 201, 0, 0.11) !important;

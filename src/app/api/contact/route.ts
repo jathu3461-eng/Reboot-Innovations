@@ -2,16 +2,40 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { z } from "zod";
 import { SITE_CONFIG } from "@/lib/utils";
+import { isValidPhone } from "@/lib/contactValidation";
 
 export const runtime = "nodejs";
 
 const contactSchema = z.object({
-  name: z.string().trim().min(2, "Name is required"),
-  email: z.string().trim().email("Valid email is required"),
-  phone: z.string().trim().optional().default(""),
+  name: z
+    .string()
+    .trim()
+    .min(2, "Name must be at least 2 characters.")
+    .max(80, "Name is too long.")
+    .regex(
+      /^[A-Za-z][A-Za-z\s.'-]{1,79}$/,
+      "Please enter a valid name using letters only."
+    ),
+  email: z
+    .string()
+    .trim()
+    .regex(
+      /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/,
+      "Please enter a valid email address."
+    ),
+  phone: z
+    .string()
+    .trim()
+    .refine(
+      (val) => isValidPhone(val),
+      "Please enter a valid phone / WhatsApp number (e.g. 070 400 2027)."
+    ),
   company: z.string().trim().optional().default(""),
   services: z.array(z.string()).optional().default([]),
-  message: z.string().trim().min(5, "Please include a brief project message"),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Please provide at least 10 characters about your project."),
 });
 
 function escapeHtml(input: string) {
@@ -50,7 +74,7 @@ function buildEmailHtml(data: z.infer<typeof contactSchema>, receivedAt: string)
           </tr>
           <tr>
             <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; color: #475569; font-weight: 600;">Phone / WhatsApp</td>
-            <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; color: #0f2442;">${escapeHtml(data.phone || "Not provided")}</td>
+            <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; color: #0f2442; font-weight: 600;">${escapeHtml(data.phone)}</td>
           </tr>
           <tr>
             <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; color: #475569; font-weight: 600;">Business / Company</td>
@@ -70,7 +94,7 @@ function buildEmailHtml(data: z.infer<typeof contactSchema>, receivedAt: string)
         </div>
 
         <p style="margin-top: 20px; font-size: 12px; color: #64748b;">
-          Submitted on ${escapeHtml(receivedAt)} via REBOOT INNOVATIONS Website. Reply directly to this email to respond to ${escapeHtml(data.name)}.
+          Submitted on ${escapeHtml(receivedAt)} via REBOOT INNOVATIONS Website. Reply directly to respond to ${escapeHtml(data.name)}.
         </p>
       </div>
     </div>
@@ -83,8 +107,16 @@ export async function POST(request: Request) {
     const parsed = contactSchema.safeParse(body);
 
     if (!parsed.success) {
+      const fieldErrors: Record<string, string> = {};
+      for (const issue of parsed.error.issues) {
+        const key = String(issue.path[0] || "form");
+        if (!fieldErrors[key]) fieldErrors[key] = issue.message;
+      }
       return NextResponse.json(
-        { error: parsed.error.issues[0]?.message || "Invalid form data" },
+        {
+          error: parsed.error.issues[0]?.message || "Invalid form data",
+          fieldErrors,
+        },
         { status: 400 }
       );
     }
@@ -109,7 +141,7 @@ export async function POST(request: Request) {
       "--------------------------------------------------",
       `Full Name: ${data.name}`,
       `Email: ${data.email}`,
-      `Phone / WhatsApp: ${data.phone || "Not provided"}`,
+      `Phone / WhatsApp: ${data.phone}`,
       `Business / Company: ${data.company || "Not provided"}`,
       `Selected Services: ${servicesText}`,
       "",
@@ -121,7 +153,7 @@ export async function POST(request: Request) {
 
     const html = buildEmailHtml(data, receivedAt);
 
-    // 1. Primary Delivery: Gmail SMTP via Nodemailer (if GMAIL_APP_PASSWORD or SMTP_PASS is configured)
+    // 1. Primary Server Delivery: Gmail SMTP via Nodemailer (if configured)
     const smtpUser =
       process.env.GMAIL_USER || process.env.SMTP_USER || receiverEmail;
     const smtpPass =
@@ -151,13 +183,13 @@ export async function POST(request: Request) {
         {
           ok: true,
           delivery: "smtp",
-          message: "Your inquiry has been sent to our company email.",
+          message: "Your inquiry has been sent directly to our company email.",
         },
         { status: 200 }
       );
     }
 
-    // 2. Secondary Delivery: Resend API (if RESEND_API_KEY is configured)
+    // 2. Secondary Server Delivery: Resend API (if configured)
     if (process.env.RESEND_API_KEY) {
       const resendRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -182,76 +214,31 @@ export async function POST(request: Request) {
           {
             ok: true,
             delivery: "resend",
-            message: "Your inquiry has been sent to our company email.",
+            message: "Your inquiry has been sent directly to our company email.",
           },
           { status: 200 }
         );
       }
     }
 
-    // 3. Zero-Config Fallback: FormSubmit AJAX directly to innovationsreboot@gmail.com
-    // Use the public site origin even when testing on localhost so FormSubmit accepts the request.
-    const rawOrigin = request.headers.get("origin") || "";
-    const publicOrigin =
-      rawOrigin &&
-      !rawOrigin.includes("localhost") &&
-      !rawOrigin.includes("127.0.0.1") &&
-      !rawOrigin.includes("192.168.")
-        ? rawOrigin
-        : "https://reboot-innovations.vercel.app";
-
-    const formSubmitRes = await fetch(
-      `https://formsubmit.co/ajax/${encodeURIComponent(receiverEmail)}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          Origin: publicOrigin,
-          Referer: `${publicOrigin}/`,
-        },
-        body: JSON.stringify({
-          name: data.name,
-          email: data.email,
-          phone: data.phone || "Not provided",
-          company: data.company || "Not provided",
-          services: servicesText,
-          message: data.message,
-          _subject: subject,
-          _replyto: data.email,
-          _template: "table",
-          _captcha: "false",
-        }),
-      }
-    );
-
-    if (formSubmitRes.ok) {
-      const fsJson = await formSubmitRes.json().catch(() => ({}));
-      if (fsJson.success === "true" || fsJson.success === true) {
-        return NextResponse.json(
-          {
-            ok: true,
-            delivery: "formsubmit",
-            message: "Your inquiry has been sent to our company email.",
-          },
-          { status: 200 }
-        );
-      }
-    }
-
+    // 3. No server SMTP key configured yet -> instruct browser to deliver directly via FormSubmit AJAX
+    // (Calling FormSubmit from the visitor's browser avoids Vercel serverless IP blocks!)
     return NextResponse.json(
       {
-        error:
-          "Email delivery could not be completed right now. Please add GMAIL_APP_PASSWORD or message us directly on WhatsApp.",
+        ok: true,
+        delivery: "client_relay",
+        relayTarget: receiverEmail,
+        subject,
+        servicesText,
       },
-      { status: 502 }
+      { status: 200 }
     );
   } catch (err) {
     console.error("[REBOOT INNOVATIONS Contact API Error]", err);
     return NextResponse.json(
       {
         error:
-          "Unable to send inquiry right now. Please try again or reach us directly on WhatsApp.",
+          "Unable to process inquiry right now. Please try again or reach us directly on WhatsApp.",
       },
       { status: 500 }
     );

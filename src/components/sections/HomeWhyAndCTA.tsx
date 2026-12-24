@@ -22,6 +22,13 @@ import { TiltCard } from "@/components/ui/TiltCard";
 import { MetallicText } from "@/components/ui/MetallicText";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { SITE_CONFIG, getGmailComposeUrl, getWhatsAppUrl } from "@/lib/utils";
+import {
+  type ContactFieldErrors,
+  type ContactFormValues,
+  validateContactField,
+  validateContactForm,
+} from "@/lib/contactValidation";
+import { submitContactInquiry } from "@/lib/submitContactInquiry";
 
 const WHY_ITEMS = [
   {
@@ -63,7 +70,9 @@ export function HomeWhyAndCTA() {
   const [phone, setPhone] = useState("");
   const [company, setCompany] = useState("");
   const [message, setMessage] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [needsActivation, setNeedsActivation] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
   const toggleService = (title: string) => {
@@ -72,43 +81,66 @@ export function HomeWhyAndCTA() {
     );
   };
 
+  const handleFieldBlur = (field: keyof ContactFormValues, value: string) => {
+    const err = validateContactField(field, value);
+    setFieldErrors((prev) => ({ ...prev, [field]: err }));
+  };
+
+  const handleFieldChange = (
+    field: keyof ContactFormValues,
+    value: string,
+    setter: (v: string) => void
+  ) => {
+    setter(value);
+    if (fieldErrors[field]) {
+      const err = validateContactField(field, value);
+      setFieldErrors((prev) => ({ ...prev, [field]: err }));
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
+    setNeedsActivation(false);
 
-    if (!name.trim() || !email.trim() || !message.trim()) {
-      setErrorMsg("Please fill in your name, email, and project details.");
+    const values: ContactFormValues = { name, email, phone, company, message };
+    const errors = validateContactForm(values);
+    setFieldErrors(errors);
+
+    const firstInvalid = (["name", "email", "phone", "message"] as const).find(
+      (k) => Boolean(errors[k])
+    );
+    if (firstInvalid) {
+      document.getElementById(`home-${firstInvalid}`)?.focus();
       return;
     }
 
     setStatus("submitting");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          phone,
-          company,
-          services: selectedServices,
-          message,
-        }),
+      const result = await submitContactInquiry({
+        ...values,
+        services: selectedServices,
       });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Unable to send inquiry right now.");
+
+      if (!result.ok) {
+        if (result.fieldErrors) {
+          setFieldErrors((prev) => ({ ...prev, ...result.fieldErrors }));
+        }
+        throw new Error(result.error || "Unable to send inquiry right now.");
       }
+
+      setNeedsActivation(Boolean(result.needsActivation));
       setStatus("success");
       setName("");
       setEmail("");
       setPhone("");
       setCompany("");
       setMessage("");
+      setFieldErrors({});
     } catch (err) {
       setStatus("error");
       setErrorMsg(
-        err instanceof Error ? err.message : "Something went wrong. Please try WhatsApp."
+        err instanceof Error ? err.message : "Something went wrong. Please try Gmail or WhatsApp."
       );
     }
   };
@@ -368,9 +400,22 @@ export function HomeWhyAndCTA() {
                     Transmission Received!
                   </h3>
                   <p className="text-sm sm:text-base text-slate-300 max-w-md mx-auto">
-                    Thank you for contacting{" "}
-                    <strong className="text-white">{SITE_CONFIG.name}</strong>. Our
-                    solution architect will review your inquiry and reply within 24 hours.
+                    {needsActivation ? (
+                      <>
+                        Your inquiry has been submitted! Please check{" "}
+                        <strong className="text-white">{SITE_CONFIG.email}</strong>{" "}
+                        and click the one-time <strong>Activate Form</strong> link so
+                        all future inquiries arrive automatically.
+                      </>
+                    ) : (
+                      <>
+                        Thank you for contacting{" "}
+                        <strong className="text-white">{SITE_CONFIG.name}</strong>. Your
+                        inquiry has been sent to{" "}
+                        <strong className="text-white">{SITE_CONFIG.email}</strong> and
+                        our team will reply within 24 hours.
+                      </>
+                    )}
                   </p>
                   <button
                     type="button"
@@ -381,7 +426,7 @@ export function HomeWhyAndCTA() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} noValidate className="space-y-6">
                   <div>
                     <h3 className="font-[family-name:var(--font-space-grotesk)] text-2xl font-bold text-white">
                       Start Your Project Brief
@@ -425,11 +470,24 @@ export function HomeWhyAndCTA() {
                         id="home-name"
                         type="text"
                         required
+                        autoComplete="name"
                         value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Your name"
-                        className="w-full min-h-[48px] rounded-2xl border border-white/12 bg-[#040A17]/80 px-4 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25 transition-all"
+                        onChange={(e) => handleFieldChange("name", e.target.value, setName)}
+                        onBlur={(e) => handleFieldBlur("name", e.target.value)}
+                        aria-invalid={Boolean(fieldErrors.name)}
+                        aria-describedby={fieldErrors.name ? "home-name-error" : undefined}
+                        placeholder="Your full name"
+                        className={`w-full min-h-[48px] rounded-2xl border bg-[#040A17]/80 px-4 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all ${
+                          fieldErrors.name
+                            ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500/25"
+                            : "border-white/12 focus:border-cyan-400 focus:ring-cyan-400/25"
+                        }`}
                       />
+                      {fieldErrors.name && (
+                        <p id="home-name-error" className="mt-1.5 text-xs font-medium text-rose-500">
+                          {fieldErrors.name}
+                        </p>
+                      )}
                     </div>
                     <div>
                       <label
@@ -442,27 +500,54 @@ export function HomeWhyAndCTA() {
                         id="home-email"
                         type="email"
                         required
+                        autoComplete="email"
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => handleFieldChange("email", e.target.value, setEmail)}
+                        onBlur={(e) => handleFieldBlur("email", e.target.value)}
+                        aria-invalid={Boolean(fieldErrors.email)}
+                        aria-describedby={fieldErrors.email ? "home-email-error" : undefined}
                         placeholder="you@company.com"
-                        className="w-full min-h-[48px] rounded-2xl border border-white/12 bg-[#040A17]/80 px-4 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25 transition-all"
+                        className={`w-full min-h-[48px] rounded-2xl border bg-[#040A17]/80 px-4 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all ${
+                          fieldErrors.email
+                            ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500/25"
+                            : "border-white/12 focus:border-cyan-400 focus:ring-cyan-400/25"
+                        }`}
                       />
+                      {fieldErrors.email && (
+                        <p id="home-email-error" className="mt-1.5 text-xs font-medium text-rose-500">
+                          {fieldErrors.email}
+                        </p>
+                      )}
                     </div>
                     <div>
                       <label
                         htmlFor="home-phone"
                         className="block text-[11px] font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-wider text-slate-300 mb-1.5"
                       >
-                        Phone / WhatsApp
+                        Phone / WhatsApp *
                       </label>
                       <input
                         id="home-phone"
                         type="tel"
+                        required
+                        autoComplete="tel"
                         value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
+                        onChange={(e) => handleFieldChange("phone", e.target.value, setPhone)}
+                        onBlur={(e) => handleFieldBlur("phone", e.target.value)}
+                        aria-invalid={Boolean(fieldErrors.phone)}
+                        aria-describedby={fieldErrors.phone ? "home-phone-error" : undefined}
                         placeholder="070 400 2027"
-                        className="w-full min-h-[48px] rounded-2xl border border-white/12 bg-[#040A17]/80 px-4 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25 transition-all"
+                        className={`w-full min-h-[48px] rounded-2xl border bg-[#040A17]/80 px-4 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all ${
+                          fieldErrors.phone
+                            ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500/25"
+                            : "border-white/12 focus:border-cyan-400 focus:ring-cyan-400/25"
+                        }`}
                       />
+                      {fieldErrors.phone && (
+                        <p id="home-phone-error" className="mt-1.5 text-xs font-medium text-rose-500">
+                          {fieldErrors.phone}
+                        </p>
+                      )}
                     </div>
                     <div>
                       <label
@@ -474,9 +559,10 @@ export function HomeWhyAndCTA() {
                       <input
                         id="home-company"
                         type="text"
+                        autoComplete="organization"
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
-                        placeholder="Company name"
+                        placeholder="Company name (optional)"
                         className="w-full min-h-[48px] rounded-2xl border border-white/12 bg-[#040A17]/80 px-4 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25 transition-all"
                       />
                     </div>
@@ -494,16 +580,43 @@ export function HomeWhyAndCTA() {
                       rows={4}
                       required
                       value={message}
-                      onChange={(e) => setMessage(e.target.value)}
+                      onChange={(e) => handleFieldChange("message", e.target.value, setMessage)}
+                      onBlur={(e) => handleFieldBlur("message", e.target.value)}
+                      aria-invalid={Boolean(fieldErrors.message)}
+                      aria-describedby={fieldErrors.message ? "home-message-error" : undefined}
                       placeholder="Describe your website, POS system, Android app, ERP, or digital marketing goals..."
-                      className="w-full rounded-2xl border border-white/12 bg-[#040A17]/80 p-4 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/25 transition-all"
+                      className={`w-full rounded-2xl border bg-[#040A17]/80 p-4 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 transition-all ${
+                        fieldErrors.message
+                          ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500/25"
+                          : "border-white/12 focus:border-cyan-400 focus:ring-cyan-400/25"
+                      }`}
                     />
+                    {fieldErrors.message && (
+                      <p id="home-message-error" className="mt-1.5 text-xs font-medium text-rose-500">
+                        {fieldErrors.message}
+                      </p>
+                    )}
                   </div>
 
                   {errorMsg && (
-                    <p className="text-sm font-medium text-rose-400" role="alert">
-                      {errorMsg}
-                    </p>
+                    <div
+                      className="rounded-2xl border border-rose-500/35 bg-rose-500/10 p-4 space-y-2.5"
+                      role="alert"
+                    >
+                      <p className="text-sm font-medium text-rose-500">{errorMsg}</p>
+                      <a
+                        href={getGmailComposeUrl(
+                          `Project Inquiry from ${name.trim() || "Client"}`,
+                          `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nCompany: ${company || "N/A"}\nServices: ${selectedServices.join(", ")}\n\nProject Vision:\n${message}`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-300 underline underline-offset-4"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Open pre-filled inquiry directly in Gmail</span>
+                      </a>
+                    </div>
                   )}
 
                   <MagneticButton
