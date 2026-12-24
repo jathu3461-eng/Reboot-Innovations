@@ -1305,3 +1305,25 @@ html.light .brand-wordmark * {
   filter: none !important;
   text-shadow: none !important;
 }
+
+/* Crisp User-Friendly Floating WhatsApp Widget in Light Mode */
+html.light .whatsapp-tooltip {
+  background-color: #ffffff !important;
+  color: #0f2442 !important;
+  border-color: rgba(20, 46, 80, 0.18) !important;
+  box-shadow: 0 10px 26px rgba(15, 36, 66, 0.14), 0 2px 6px rgba(15, 36, 66, 0.06) !important;
+}
+
+html.light .whatsapp-fab {
+  background-image: linear-gradient(135deg, #0f2442 0%, #0799a5 62%, #4e8f00 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 26px rgba(15, 36, 66, 0.24), 0 3px 8px rgba(7, 153, 165, 0.18) !important;
+}
+
+html.light .whatsapp-fab svg {
+  color: #ffffff !important;
+}
+
+html.light .whatsapp-fab-ring {
+  border-color: rgba(7, 153, 165, 0.55) !important;
+}
