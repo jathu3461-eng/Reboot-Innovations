@@ -1328,17 +1328,17 @@ html.light .whatsapp-fab-ring {
   border-color: rgba(7, 153, 165, 0.55) !important;
 }
 
-/* Let the 3D World Map shine subtly behind the Contact section glass panels while keeping text crisp */
+/* Clean frosted Contact panels over the 3D Earth Globe (crystal-clear readability in both themes) */
 #contact .glass-panel-strong,
 #contact .glass-dark {
-  background: linear-gradient(155deg, rgba(10, 22, 44, 0.72) 0%, rgba(5, 11, 24, 0.8) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: linear-gradient(155deg, rgba(10, 22, 44, 0.8) 0%, rgba(5, 11, 24, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 html.light #contact .glass-panel-strong,
 html.light #contact .glass-dark {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(244, 249, 254, 0.86) 100%) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 249, 254, 0.94) 100%) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }

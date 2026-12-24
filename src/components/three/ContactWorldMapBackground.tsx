@@ -28,7 +28,7 @@ class MapErrorBoundary extends Component<
 }
 
 interface ContactWorldMapBackgroundProps {
-  /** Ref to the parent Contact <section> so cursor movement over cards/forms still smoothly steers the 3D world map */
+  /** Ref to the parent Contact <section> so pointer movement over cards/forms steers the 3D Globe smoothly */
   containerRef: React.RefObject<HTMLElement | null>;
 }
 
@@ -119,15 +119,22 @@ export function ContactWorldMapBackground({
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
     >
-      {/* Interactive 3D Curved World Map Canvas blended naturally into the Contact section edges */}
+      {/* Subtle Ambient Atmospheric Glow Behind the 3D Globe */}
+      <div
+        className="absolute inset-0 transition-opacity duration-500"
+        style={{
+          background: isLight
+            ? "radial-gradient(circle 460px at 50% 56%, rgba(7, 153, 165, 0.1) 0%, rgba(14, 165, 233, 0.04) 48%, transparent 76%)"
+            : "radial-gradient(circle 480px at 50% 56%, rgba(34, 211, 238, 0.14) 0%, rgba(37, 99, 235, 0.08) 46%, transparent 76%)",
+        }}
+      />
+
+      {/* True 3D Spherical Rotating Earth Globe Canvas */}
       {mounted && (
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 transition-opacity duration-500"
           style={{
-            maskImage:
-              "radial-gradient(ellipse 92% 88% at 50% 50%, #000 62%, transparent 100%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 92% 88% at 50% 50%, #000 62%, transparent 100%)",
+            opacity: isLight ? 0.62 : 0.8,
           }}
         >
           <MapErrorBoundary>
@@ -141,13 +148,13 @@ export function ContactWorldMapBackground({
         </div>
       )}
 
-      {/* Subtle Top & Bottom Edge Seamless Blend (keeps center world map crystal clear & visible) */}
+      {/* Clean Top-Header Readability Veil so "LET'S CREATE SOMETHING EXTRAORDINARY." and subtitle stay 100% crisp & uncluttered */}
       <div
         className="absolute inset-0"
         style={{
           background: isLight
-            ? "linear-gradient(180deg, rgba(245,249,253,0.72) 0%, rgba(245,249,253,0.06) 24%, rgba(245,249,253,0.06) 76%, rgba(245,249,253,0.78) 100%)"
-            : "linear-gradient(180deg, rgba(3,7,18,0.78) 0%, rgba(3,7,18,0.12) 24%, rgba(3,7,18,0.12) 76%, rgba(3,7,18,0.82) 100%)",
+            ? "linear-gradient(180deg, rgba(245,249,253,0.92) 0%, rgba(245,249,253,0.72) 26%, rgba(245,249,253,0.12) 52%, rgba(245,249,253,0.22) 84%, rgba(245,249,253,0.85) 100%)"
+            : "linear-gradient(180deg, rgba(3,7,18,0.86) 0%, rgba(3,7,18,0.52) 24%, rgba(3,7,18,0.08) 52%, rgba(3,7,18,0.25) 84%, rgba(3,7,18,0.88) 100%)",
         }}
       />
     </div>
