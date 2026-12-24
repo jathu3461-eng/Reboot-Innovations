@@ -9,6 +9,7 @@ import {
   Phone,
 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { FlightConnectionDivider } from "@/components/layout/FlightConnectionDivider";
 import { SERVICES } from "@/data/services";
 import { SITE_CONFIG, getGmailComposeUrl, getWhatsAppUrl } from "@/lib/utils";
 
@@ -44,18 +45,11 @@ const SOCIAL_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="relative bg-[#020611] text-slate-300 border-t border-cyan-400/15 bg-circuit-grid-dark overflow-hidden">
-      {/* Animated Top Horizon Light Beam */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-[780px] h-[220px] bg-gradient-to-r from-blue-600/20 via-cyan-500/18 to-violet-600/20 blur-[120px] rounded-full"
-      />
+    <footer className="relative bg-[#030712] text-slate-300 overflow-hidden">
+      {/* Seamless Animated Aeroplane & People-Connection Flight Path */}
+      <FlightConnectionDivider />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-10">
         {/* 4-Column Futuristic Footer Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
           {/* Brand Column */}

@@ -160,7 +160,7 @@ function ContactFormContent() {
       {/* Main Split Contact Panel with Interactive 3D World Map Background */}
       <section
         ref={contactSectionRef}
-        className="relative py-16 sm:py-24 bg-[#040915] border-t border-white/5 overflow-hidden"
+        className="relative py-16 sm:py-24 bg-[#030712] border-t border-white/5 overflow-hidden"
       >
         <ContactWorldMapBackground containerRef={contactSectionRef} />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

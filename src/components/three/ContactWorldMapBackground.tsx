@@ -148,13 +148,13 @@ export function ContactWorldMapBackground({
         </div>
       )}
 
-      {/* Clean Top-Header Readability Veil so "LET'S CREATE SOMETHING EXTRAORDINARY." and subtitle stay 100% crisp & uncluttered */}
+      {/* Clean Top-Header Readability Veil + Seamless 100% Bottom Fade into Footer */}
       <div
         className="absolute inset-0"
         style={{
           background: isLight
-            ? "linear-gradient(180deg, rgba(245,249,253,0.92) 0%, rgba(245,249,253,0.72) 26%, rgba(245,249,253,0.12) 52%, rgba(245,249,253,0.22) 84%, rgba(245,249,253,0.85) 100%)"
-            : "linear-gradient(180deg, rgba(3,7,18,0.86) 0%, rgba(3,7,18,0.52) 24%, rgba(3,7,18,0.08) 52%, rgba(3,7,18,0.25) 84%, rgba(3,7,18,0.88) 100%)",
+            ? "linear-gradient(180deg, rgba(245,249,253,0.92) 0%, rgba(245,249,253,0.72) 26%, rgba(245,249,253,0.1) 52%, rgba(245,249,253,0.55) 84%, rgba(245,249,253,1) 100%)"
+            : "linear-gradient(180deg, rgba(3,7,18,0.86) 0%, rgba(3,7,18,0.52) 24%, rgba(3,7,18,0.08) 52%, rgba(3,7,18,0.58) 84%, rgba(3,7,18,1) 100%)",
         }}
       />
     </div>

@@ -911,8 +911,8 @@ html.light :is(.bg-\[\#030712\], .bg-\[\#040915\], .bg-\[\#020611\], .bg-\[\#050
 }
 
 html.light footer {
-  background-color: #eaf2fa !important;
-  border-top-color: rgba(20, 46, 80, 0.12) !important;
+  background-color: #f5f9fd !important;
+  border-top: none !important;
 }
 
 /* Floating Navbar & Active Pill in Light Mode */
