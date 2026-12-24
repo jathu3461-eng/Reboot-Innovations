@@ -14,8 +14,8 @@ const TechConstellationScene = dynamic(() => import("./TechConstellationScene"),
 const NODE_POSITIONS = [
   "top-12 left-4 sm:top-14 sm:left-8",
   "top-12 right-4 sm:top-14 sm:right-8",
-  "bottom-12 left-4 sm:bottom-14 sm:left-8",
-  "bottom-12 right-4 sm:bottom-14 sm:right-8",
+  "bottom-14 left-4 sm:bottom-16 sm:left-8",
+  "bottom-14 right-4 sm:bottom-16 sm:right-8",
   "bottom-4 left-1/2 -translate-x-1/2",
 ];
 
@@ -58,7 +58,7 @@ export function TechConstellationWrapper({
   }, []);
 
   return (
-    <div className="relative w-full h-full">
+    <div className="keep-dark relative w-full h-full bg-[#061224]">
       {mounted && !reducedMotion && (
         <div className="absolute inset-0 z-0">
           <ErrorBoundary>
@@ -72,7 +72,7 @@ export function TechConstellationWrapper({
         </div>
       )}
 
-      {/* Interactive Floating Glass Emblems */}
+      {/* Interactive Floating Glass Tech Emblems */}
       {items.map((item, idx) => {
         const active = item.id === activeId;
         const pos = NODE_POSITIONS[idx % NODE_POSITIONS.length];
@@ -87,16 +87,20 @@ export function TechConstellationWrapper({
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className={`absolute z-10 ${pos} flex items-center gap-2 rounded-2xl px-3 py-2 sm:px-3.5 sm:py-2 backdrop-blur-md transition-all cursor-pointer border ${
+            whileHover={{ scale: 1.07 }}
+            className={`absolute z-10 ${pos} flex items-center gap-2 rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 backdrop-blur-xl transition-all cursor-pointer border ${
               active
-                ? "bg-[#0D203A] border-[#70C900] scale-105 shadow-[0_0_26px_rgba(112,201,0,0.48)]"
-                : "bg-[#071222]/85 border-[#18C8D4]/35 hover:border-[#18C8D4]"
+                ? "bg-gradient-to-r from-[#0F2447]/95 to-[#0A1832]/95 border-cyan-400 scale-105 shadow-[0_0_30px_rgba(34,211,238,0.45)]"
+                : "bg-[#050C1B]/80 border-white/15 hover:border-cyan-400/60"
             }`}
           >
             <TechGlyph id={item.id} className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
             <span className="font-[family-name:var(--font-jetbrains-mono)] text-[11px] sm:text-xs font-semibold text-white">
               {item.name}
             </span>
+            {active && (
+              <span className="w-1.5 h-1.5 rounded-full bg-[#70C900] shadow-[0_0_8px_#70C900]" />
+            )}
           </motion.button>
         );
       })}

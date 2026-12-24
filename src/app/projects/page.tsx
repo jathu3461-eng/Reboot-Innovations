@@ -12,6 +12,7 @@ import {
 } from "@/data/projects";
 import { ProjectMockup } from "@/components/ui/ProjectMockup";
 import { TiltCard } from "@/components/ui/TiltCard";
+import { MetallicText } from "@/components/ui/MetallicText";
 
 export default function ProjectsPage() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
@@ -23,16 +24,22 @@ export default function ProjectsPage() {
       : PROJECTS.filter((p) => p.category === activeCategory);
 
   return (
-    <div className="bg-[#F3F8FC] min-h-screen">
-      {/* Header */}
-      <section className="relative bg-deep-space bg-circuit-grid-dark pt-32 pb-16 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-          <span className="inline-block font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold uppercase tracking-[0.2em] text-[#70C900]">
+    <div className="bg-[#030712] text-white min-h-screen">
+      {/* Dark Cosmic Header */}
+      <section className="relative bg-cosmos bg-circuit-grid-dark pt-36 pb-16 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 right-1/4 w-[480px] h-[340px] rounded-full bg-cyan-500/15 blur-[140px]"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+          <span className="inline-block font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
             // Portfolio &amp; Case Studies
           </span>
-          <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight max-w-4xl leading-[1.08]">
-            Engineered for{" "}
-            <span className="text-reboot-gradient">Real-World Impact.</span>
+          <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] max-w-4xl leading-[1.06]">
+            <span className="text-3d-depth">Engineered for </span>
+            <MetallicText effect="metallic-shine" depth interactive>
+              Real-World Impact.
+            </MetallicText>
           </h1>
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
             Explore our delivered POS systems, Android mobile applications, e-commerce
@@ -45,10 +52,10 @@ export default function ProjectsPage() {
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`min-h-[42px] px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
+                className={`min-h-[44px] px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
                   cat === activeCategory
-                    ? "bg-[#70C900] text-[#071222] border-[#70C900] font-bold shadow-[0_0_20px_rgba(112,201,0,0.4)]"
-                    : "bg-white/8 text-slate-200 border-white/15 hover:border-[#18C8D4]"
+                    ? "bg-gradient-to-r from-blue-600 via-cyan-400 to-[#70C900] text-[#020617] border-transparent font-bold shadow-[0_0_24px_rgba(34,211,238,0.4)]"
+                    : "bg-white/[0.04] text-slate-300 border-white/15 hover:border-cyan-400/50 hover:text-white"
                 }`}
               >
                 {cat}
@@ -59,13 +66,13 @@ export default function ProjectsPage() {
       </section>
 
       {/* Portfolio Grid */}
-      <section className="py-16 sm:py-20">
+      <section className="py-16 sm:py-24 bg-[#040915] border-t border-white/5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {filtered.map((project) => (
+            {filtered.map((project, idx) => (
               <TiltCard
                 key={project.id}
-                glowColor={project.visualTheme.accent === "#70C900" ? "lime" : "teal"}
+                glowColor={idx % 3 === 0 ? "cyan" : idx % 3 === 1 ? "blue" : "violet"}
                 className="p-5 flex flex-col justify-between"
               >
                 <div>
@@ -73,17 +80,17 @@ export default function ProjectsPage() {
 
                   <div className="pt-5 space-y-2.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-[family-name:var(--font-jetbrains-mono)] font-bold uppercase text-[#0799A5]">
+                      <span className="font-[family-name:var(--font-jetbrains-mono)] font-bold uppercase text-cyan-300">
                         {project.category}
                       </span>
-                      <span className="text-slate-500 font-semibold">
+                      <span className="text-slate-400 font-semibold">
                         {project.year}
                       </span>
                     </div>
-                    <h2 className="font-[family-name:var(--font-space-grotesk)] text-xl font-bold text-[#142E50]">
+                    <h2 className="font-[family-name:var(--font-space-grotesk)] text-xl font-bold text-white">
                       {project.title}
                     </h2>
-                    <p className="text-sm text-slate-600 leading-relaxed">
+                    <p className="text-sm text-slate-300 leading-relaxed">
                       {project.description}
                     </p>
 
@@ -91,7 +98,7 @@ export default function ProjectsPage() {
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-full bg-[#F3F8FC] border border-[#142E50]/10 px-2.5 py-1 font-[family-name:var(--font-jetbrains-mono)] text-[10px] font-semibold text-[#142E50]"
+                          className="rounded-full bg-white/[0.05] border border-cyan-400/20 px-2.5 py-1 font-[family-name:var(--font-jetbrains-mono)] text-[10px] font-semibold text-cyan-200"
                         >
                           {tech}
                         </span>
@@ -100,11 +107,11 @@ export default function ProjectsPage() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#142E50]/10 flex items-center justify-between gap-2">
+                <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#142E50] hover:bg-[#0799A5] text-white px-4 py-2 text-xs font-bold transition-colors cursor-pointer"
+                    className="btn-sheen inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 via-cyan-400 to-[#70C900] text-[#020617] px-4 py-2 text-xs font-bold transition-all cursor-pointer"
                   >
                     <span>View Details</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -115,7 +122,7 @@ export default function ProjectsPage() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#0799A5] hover:text-[#142E50] transition-colors"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-cyan-300 hover:text-white transition-colors"
                     >
                       <span>Live Link</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -136,29 +143,29 @@ export default function ProjectsPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 bg-[#071222]/80 backdrop-blur-md p-4 flex items-center justify-center overflow-y-auto"
+            className="fixed inset-0 z-50 bg-[#020612]/85 backdrop-blur-xl p-4 flex items-center justify-center overflow-y-auto"
           >
             <motion.div
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl rounded-3xl bg-white p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto space-y-6"
+              className="relative w-full max-w-2xl rounded-3xl glass-panel-strong p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto space-y-6 border border-cyan-400/30"
             >
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project details"
-                className="absolute top-5 right-5 w-10 h-10 rounded-full bg-[#F3F8FC] hover:bg-[#142E50] text-[#142E50] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-cyan-400 text-white hover:text-[#020617] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="pr-10">
-                <span className="font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold uppercase tracking-widest text-[#0799A5]">
+                <span className="font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold uppercase tracking-widest text-cyan-300">
                   {selectedProject.category} • {selectedProject.client}
                 </span>
-                <h2 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-2xl sm:text-3xl font-bold text-[#142E50]">
+                <h2 className="mt-1 font-[family-name:var(--font-space-grotesk)] text-2xl sm:text-3xl font-bold text-white">
                   {selectedProject.title}
                 </h2>
               </div>
@@ -166,30 +173,30 @@ export default function ProjectsPage() {
               <ProjectMockup project={selectedProject} />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="rounded-2xl bg-[#F3F8FC] p-4 space-y-1.5">
-                  <div className="font-[family-name:var(--font-jetbrains-mono)] text-[11px] font-bold uppercase text-[#0799A5]">
+                <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-1.5">
+                  <div className="font-[family-name:var(--font-jetbrains-mono)] text-[11px] font-bold uppercase text-cyan-300">
                     The Challenge
                   </div>
-                  <p className="text-sm text-slate-700 leading-relaxed">
+                  <p className="text-sm text-slate-300 leading-relaxed">
                     {selectedProject.challenge}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-[#F3F8FC] p-4 space-y-1.5">
-                  <div className="font-[family-name:var(--font-jetbrains-mono)] text-[11px] font-bold uppercase text-[#4E8F00]">
+                <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 space-y-1.5">
+                  <div className="font-[family-name:var(--font-jetbrains-mono)] text-[11px] font-bold uppercase text-[#70C900]">
                     Our Solution
                   </div>
-                  <p className="text-sm text-slate-700 leading-relaxed">
+                  <p className="text-sm text-slate-300 leading-relaxed">
                     {selectedProject.solution}
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
                 <div className="flex flex-wrap gap-1.5">
                   {selectedProject.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full bg-[#142E50]/8 px-3 py-1 font-[family-name:var(--font-jetbrains-mono)] text-xs font-semibold text-[#142E50]"
+                      className="rounded-full bg-cyan-400/12 border border-cyan-400/25 px-3 py-1 font-[family-name:var(--font-jetbrains-mono)] text-xs font-semibold text-cyan-200"
                     >
                       {tech}
                     </span>
@@ -197,7 +204,7 @@ export default function ProjectsPage() {
                 </div>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0799A5] to-[#70C900] px-5 py-2.5 text-xs font-bold text-[#071222]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 via-cyan-400 to-[#70C900] px-5 py-2.5 text-xs font-bold text-[#020617]"
                 >
                   <span>Build Something Similar</span>
                   <ArrowUpRight className="w-4 h-4" />

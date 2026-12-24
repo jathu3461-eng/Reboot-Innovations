@@ -5,184 +5,369 @@ import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Sparkles } from "@react-three/drei";
 
-interface SatelliteSpec {
+interface DataPulseSpec {
   radius: number;
   speed: number;
-  angleOffset: number;
-  yOffset: number;
-  accent: string;
+  phase: number;
+  tiltX: number;
+  tiltY: number;
+  color: string;
+  size: number;
 }
 
-const SATELLITES: SatelliteSpec[] = [
-  { radius: 2.2, speed: 0.45, angleOffset: 0.2, yOffset: 0.85, accent: "#70C900" },
-  { radius: 2.4, speed: 0.36, angleOffset: 1.5, yOffset: -0.7, accent: "#18C8D4" },
-  { radius: 2.1, speed: 0.5, angleOffset: 2.8, yOffset: 0.55, accent: "#70C900" },
-  { radius: 2.45, speed: 0.4, angleOffset: 4.1, yOffset: -0.85, accent: "#18C8D4" },
-  { radius: 2.3, speed: 0.44, angleOffset: 5.3, yOffset: 0.15, accent: "#0799A5" },
+const DATA_PULSES: DataPulseSpec[] = [
+  { radius: 1.62, speed: 0.72, phase: 0.0, tiltX: 0.24, tiltY: 0.14, color: "#18C8D4", size: 0.055 },
+  { radius: 1.62, speed: 0.72, phase: Math.PI, tiltX: 0.24, tiltY: 0.14, color: "#70C900", size: 0.05 },
+  { radius: 1.98, speed: -0.52, phase: 1.1, tiltX: -0.3, tiltY: 0.2, color: "#18C8D4", size: 0.05 },
+  { radius: 1.98, speed: -0.52, phase: 4.2, tiltX: -0.3, tiltY: 0.2, color: "#E2E8F0", size: 0.042 },
+  { radius: 2.34, speed: 0.36, phase: 2.3, tiltX: 0.16, tiltY: -0.24, color: "#70C900", size: 0.052 },
+  { radius: 2.34, speed: 0.36, phase: 5.4, tiltX: 0.16, tiltY: -0.24, color: "#0799A5", size: 0.048 },
 ];
 
-function OrbitingSatellite({
+function OrbitingDataPulse({
   spec,
   isMobile,
 }: {
-  spec: SatelliteSpec;
+  spec: DataPulseSpec;
   isMobile: boolean;
 }) {
-  const meshRef = useRef<THREE.Mesh>(null);
-  const scaleRadius = isMobile ? spec.radius * 0.72 : spec.radius;
+  const ref = useRef<THREE.Mesh>(null);
+  const r = isMobile ? spec.radius * 0.8 : spec.radius;
 
-  useFrame((state, delta) => {
-    const t = state.clock.getElapsedTime() * spec.speed + spec.angleOffset;
-    if (meshRef.current) {
-      meshRef.current.position.x = Math.cos(t) * scaleRadius;
-      meshRef.current.position.z = Math.sin(t) * (scaleRadius * 0.65);
-      meshRef.current.position.y =
-        spec.yOffset * (isMobile ? 0.75 : 1) + Math.sin(t * 1.5) * 0.2;
-      meshRef.current.rotation.x += delta * 0.8;
-      meshRef.current.rotation.y += delta * 1.1;
+  useFrame((state) => {
+    const t = state.clock.getElapsedTime() * spec.speed + spec.phase;
+    if (ref.current) {
+      const x = Math.cos(t) * r;
+      const y = Math.sin(t) * r;
+      // Apply clean orbital plane tilt so the pulse rides along the precision rings
+      const cosX = Math.cos(spec.tiltX);
+      const sinX = Math.sin(spec.tiltX);
+      const cosY = Math.cos(spec.tiltY);
+      const sinY = Math.sin(spec.tiltY);
+
+      const y1 = y * cosX;
+      const z1 = y * sinX;
+      const x2 = x * cosY + z1 * sinY;
+      const z2 = -x * sinY + z1 * cosY;
+
+      ref.current.position.set(x2, y1, z2);
     }
   });
 
   return (
-    <mesh ref={meshRef}>
-      <octahedronGeometry args={[isMobile ? 0.13 : 0.16, 0]} />
+    <mesh ref={ref}>
+      <sphereGeometry args={[isMobile ? spec.size * 0.85 : spec.size, 14, 14]} />
       <meshStandardMaterial
-        color={spec.accent}
-        emissive={spec.accent}
-        emissiveIntensity={1.1}
-        metalness={0.65}
-        roughness={0.2}
+        color={spec.color}
+        emissive={spec.color}
+        emissiveIntensity={2.2}
+        roughness={0.1}
+        metalness={0.3}
       />
     </mesh>
   );
 }
 
-function RebootCoreAssembly({ isMobile }: { isMobile: boolean }) {
+/**
+ * Precision 3D "REBOOT Circuit Reactor" engineered directly from the logo's
+ * concentric power-ring geometry, circuit traces, and Navy / Teal / Electric Lime palette.
+ */
+function RebootCircuitReactor({ isMobile }: { isMobile: boolean }) {
   const rootRef = useRef<THREE.Group>(null);
-  const ring1Ref = useRef<THREE.Mesh>(null);
-  const ring2Ref = useRef<THREE.Mesh>(null);
-  const ring3Ref = useRef<THREE.Mesh>(null);
-  const wireRef = useRef<THREE.Mesh>(null);
+  const innerArcTealRef = useRef<THREE.Mesh>(null);
+  const innerArcLimeRef = useRef<THREE.Mesh>(null);
+  const midRingRef = useRef<THREE.Group>(null);
+  const outerRingRef = useRef<THREE.Group>(null);
+  const tickRingRef = useRef<THREE.Group>(null);
+
+  // Subtle precision radar ticks around the outer technical dial
+  const tickAngles = useMemo(() => {
+    const count = isMobile ? 24 : 36;
+    return Array.from({ length: count }, (_, i) => (i / count) * Math.PI * 2);
+  }, [isMobile]);
+
+  // Radial circuit trace spokes extending cleanly from just behind the logo edge
+  const circuitSpokes = useMemo(() => {
+    const angles = [0.45, 1.35, 2.55, 3.65, 4.75, 5.75];
+    return angles.map((angle, idx) => {
+      const innerR = 1.38;
+      const outerR = idx % 2 === 0 ? 1.98 : 2.34;
+      const geom = new THREE.BufferGeometry();
+      const verts = new Float32Array([
+        Math.cos(angle) * innerR,
+        Math.sin(angle) * innerR,
+        -0.08,
+        Math.cos(angle) * outerR,
+        Math.sin(angle) * outerR,
+        -0.14,
+      ]);
+      geom.setAttribute("position", new THREE.BufferAttribute(verts, 3));
+      return {
+        geom,
+        tip: [Math.cos(angle) * outerR, Math.sin(angle) * outerR, -0.14] as [
+          number,
+          number,
+          number,
+        ],
+        isLime: idx % 2 === 1,
+      };
+    });
+  }, []);
 
   useFrame((state, delta) => {
     const { pointer } = state;
-    if (rootRef.current && !isMobile) {
-      rootRef.current.rotation.y = THREE.MathUtils.lerp(
-        rootRef.current.rotation.y,
-        pointer.x * 0.3,
-        0.05
-      );
-      rootRef.current.rotation.x = THREE.MathUtils.lerp(
-        rootRef.current.rotation.x,
-        -pointer.y * 0.2,
-        0.05
-      );
+
+    // Smooth cursor-reactive 3D tilt (harmonizes with the logo housing tilt)
+    if (rootRef.current) {
+      if (!isMobile) {
+        rootRef.current.rotation.y = THREE.MathUtils.lerp(
+          rootRef.current.rotation.y,
+          pointer.x * 0.34,
+          0.055
+        );
+        rootRef.current.rotation.x = THREE.MathUtils.lerp(
+          rootRef.current.rotation.x,
+          -pointer.y * 0.24,
+          0.055
+        );
+      } else {
+        rootRef.current.rotation.y = Math.sin(state.clock.getElapsedTime() * 0.45) * 0.16;
+        rootRef.current.rotation.x = Math.cos(state.clock.getElapsedTime() * 0.35) * 0.08;
+      }
     }
-    if (ring1Ref.current) {
-      ring1Ref.current.rotation.z += delta * 0.28;
-      ring1Ref.current.rotation.x += delta * 0.14;
+
+    if (innerArcTealRef.current) {
+      innerArcTealRef.current.rotation.z -= delta * 0.35;
     }
-    if (ring2Ref.current) {
-      ring2Ref.current.rotation.z -= delta * 0.34;
-      ring2Ref.current.rotation.y += delta * 0.2;
+    if (innerArcLimeRef.current) {
+      innerArcLimeRef.current.rotation.z += delta * 0.26;
     }
-    if (ring3Ref.current) {
-      ring3Ref.current.rotation.x -= delta * 0.16;
-      ring3Ref.current.rotation.y -= delta * 0.22;
+    if (midRingRef.current) {
+      midRingRef.current.rotation.z += delta * 0.16;
     }
-    if (wireRef.current) {
-      wireRef.current.rotation.y += delta * 0.18;
-      wireRef.current.rotation.z += delta * 0.09;
+    if (outerRingRef.current) {
+      outerRingRef.current.rotation.z -= delta * 0.1;
+    }
+    if (tickRingRef.current) {
+      tickRingRef.current.rotation.z += delta * 0.06;
     }
   });
 
-  const coreScale = isMobile ? 0.78 : 1;
+  const scale = isMobile ? 0.78 : 1;
 
   return (
-    <group ref={rootRef} scale={coreScale}>
-      <Float speed={1.8} rotationIntensity={0.22} floatIntensity={0.35}>
-        <mesh ref={ring1Ref} rotation={[Math.PI / 3, 0.2, 0]}>
-          <torusGeometry args={[1.72, 0.036, 16, 96]} />
+    <group ref={rootRef} scale={scale}>
+      <Float speed={1.5} rotationIntensity={0.08} floatIntensity={0.22}>
+        {/* Inner Segmented Circuit-Teal Power Arc hugging right around the logo */}
+        <mesh ref={innerArcTealRef} position={[0, 0, -0.04]}>
+          <torusGeometry args={[1.44, 0.026, 16, 108, Math.PI * 1.48]} />
           <meshStandardMaterial
             color="#0799A5"
             emissive="#18C8D4"
-            emissiveIntensity={0.85}
+            emissiveIntensity={1.35}
             metalness={0.85}
+            roughness={0.16}
+          />
+        </mesh>
+
+        {/* Counter-Rotating Signature Electric-Lime Power Segment closely orbiting logo */}
+        <mesh ref={innerArcLimeRef} position={[0, 0, 0.05]} rotation={[0.14, 0.1, 1.2]}>
+          <torusGeometry args={[1.54, 0.02, 14, 96, Math.PI * 0.68]} />
+          <meshStandardMaterial
+            color="#70C900"
+            emissive="#70C900"
+            emissiveIntensity={1.45}
+            metalness={0.7}
             roughness={0.18}
           />
         </mesh>
 
-        <mesh ref={ring2Ref} rotation={[-Math.PI / 3.4, 0.5, 0.4]}>
-          <torusGeometry args={[1.4, 0.03, 16, 96]} />
-          <meshStandardMaterial
-            color="#70C900"
-            emissive="#70C900"
-            emissiveIntensity={0.95}
-            metalness={0.7}
-            roughness={0.2}
-          />
-        </mesh>
+        {/* Mid Precision Gyroscopic Ring — Brushed Silver-Teal Hardware */}
+        <group ref={midRingRef} rotation={[0.24, 0.14, 0]}>
+          <mesh>
+            <torusGeometry args={[1.62, 0.011, 12, 112]} />
+            <meshStandardMaterial
+              color="#18C8D4"
+              emissive="#0799A5"
+              emissiveIntensity={0.75}
+              metalness={0.9}
+              roughness={0.18}
+              transparent
+              opacity={0.75}
+            />
+          </mesh>
+          {/* Opposite segmented metallic arc */}
+          <mesh rotation={[0, 0, Math.PI * 0.3]}>
+            <torusGeometry args={[1.76, 0.018, 12, 96, Math.PI * 0.85]} />
+            <meshStandardMaterial
+              color="#94A3B8"
+              emissive="#18C8D4"
+              emissiveIntensity={0.48}
+              metalness={0.92}
+              roughness={0.16}
+            />
+          </mesh>
+        </group>
 
-        <mesh ref={ring3Ref} rotation={[0.4, Math.PI / 4, 0]}>
-          <torusGeometry args={[2.0, 0.02, 12, 80]} />
-          <meshStandardMaterial
-            color="#142E50"
-            emissive="#0799A5"
-            emissiveIntensity={0.45}
-            metalness={0.9}
-            roughness={0.25}
-          />
-        </mesh>
+        {/* Tilted Orbital Track 2 — Deep Navy & Luminous Cyan */}
+        <group rotation={[-0.3, 0.2, 0]}>
+          <mesh>
+            <torusGeometry args={[1.98, 0.012, 12, 120]} />
+            <meshStandardMaterial
+              color="#0799A5"
+              emissive="#18C8D4"
+              emissiveIntensity={0.68}
+              metalness={0.88}
+              roughness={0.22}
+              transparent
+              opacity={0.65}
+            />
+          </mesh>
+        </group>
 
-        <mesh ref={wireRef}>
-          <icosahedronGeometry args={[1.12, 1]} />
-          <meshStandardMaterial
-            color="#0799A5"
-            emissive="#18C8D4"
-            emissiveIntensity={0.35}
-            wireframe
-            transparent
-            opacity={0.32}
-          />
-        </mesh>
+        {/* Outer Architectural Orbital Ring + Lime Accent Arc */}
+        <group ref={outerRingRef} rotation={[0.16, -0.24, 0]}>
+          <mesh>
+            <torusGeometry args={[2.34, 0.01, 12, 128]} />
+            <meshStandardMaterial
+              color="#142E50"
+              emissive="#0799A5"
+              emissiveIntensity={0.55}
+              metalness={0.9}
+              roughness={0.2}
+              transparent
+              opacity={0.55}
+            />
+          </mesh>
+          <mesh rotation={[0, 0, 0.4]}>
+            <torusGeometry args={[2.34, 0.022, 12, 96, Math.PI * 0.34]} />
+            <meshStandardMaterial
+              color="#70C900"
+              emissive="#70C900"
+              emissiveIntensity={1.2}
+              metalness={0.75}
+              roughness={0.2}
+            />
+          </mesh>
+          <mesh rotation={[0, 0, Math.PI + 0.4]}>
+            <torusGeometry args={[2.34, 0.022, 12, 96, Math.PI * 0.34]} />
+            <meshStandardMaterial
+              color="#18C8D4"
+              emissive="#18C8D4"
+              emissiveIntensity={1.1}
+              metalness={0.85}
+              roughness={0.18}
+            />
+          </mesh>
+        </group>
+
+        {/* Precision Dial Ticks (resembling high-precision tech instrumentation) */}
+        <group ref={tickRingRef} position={[0, 0, -0.18]}>
+          {tickAngles.map((a, idx) => {
+            const r = 1.92;
+            const isMajor = idx % 6 === 0;
+            return (
+              <mesh
+                key={idx}
+                position={[Math.cos(a) * r, Math.sin(a) * r, 0]}
+                rotation={[0, 0, a]}
+              >
+                <boxGeometry args={[isMajor ? 0.14 : 0.06, isMajor ? 0.016 : 0.01, 0.01]} />
+                <meshStandardMaterial
+                  color={isMajor ? "#70C900" : "#18C8D4"}
+                  emissive={isMajor ? "#70C900" : "#18C8D4"}
+                  emissiveIntensity={isMajor ? 1.1 : 0.55}
+                  transparent
+                  opacity={isMajor ? 0.9 : 0.45}
+                />
+              </mesh>
+            );
+          })}
+        </group>
+
+        {/* Radial Circuit Trace Spokes + Photonic Terminal Nodes */}
+        {circuitSpokes.map((spoke, idx) => (
+          <group key={idx}>
+            <lineSegments geometry={spoke.geom}>
+              <lineBasicMaterial
+                color={spoke.isLime ? "#70C900" : "#18C8D4"}
+                transparent
+                opacity={0.32}
+              />
+            </lineSegments>
+            <mesh position={spoke.tip}>
+              <sphereGeometry args={[0.042, 12, 12]} />
+              <meshStandardMaterial
+                color={spoke.isLime ? "#70C900" : "#18C8D4"}
+                emissive={spoke.isLime ? "#70C900" : "#18C8D4"}
+                emissiveIntensity={1.6}
+              />
+            </mesh>
+          </group>
+        ))}
       </Float>
 
-      {SATELLITES.map((spec, i) => (
-        <OrbitingSatellite key={i} spec={spec} isMobile={isMobile} />
+      {/* Luminous Photonic Data Pulses gliding along the precision orbital tracks */}
+      {DATA_PULSES.map((spec, idx) => (
+        <OrbitingDataPulse key={idx} spec={spec} isMobile={isMobile} />
       ))}
     </group>
   );
 }
 
-function FloatingCodeParticles({ count }: { count: number }) {
-  const points = useMemo(() => {
-    const positions = new Float32Array(count * 3);
+function BrandAtmosphereParticles({ count }: { count: number }) {
+  const { positions, colors } = useMemo(() => {
+    const pos = new Float32Array(count * 3);
+    const col = new Float32Array(count * 3);
+    const palette = [
+      new THREE.Color("#18C8D4"),
+      new THREE.Color("#0799A5"),
+      new THREE.Color("#70C900"),
+      new THREE.Color("#CBD5E1"),
+    ];
+
     for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 9.5;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 6.5;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 5.5;
+      // Keep particles gracefully framed around the core rather than crowding center
+      const r = 2.2 + Math.random() * 3.4;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = (Math.random() - 0.5) * Math.PI * 0.7;
+      pos[i * 3] = Math.cos(theta) * Math.cos(phi) * r;
+      pos[i * 3 + 1] = Math.sin(phi) * r * 0.85;
+      pos[i * 3 + 2] = Math.sin(theta) * Math.cos(phi) * r * 0.55 - 0.8;
+
+      const c = palette[i % palette.length];
+      col[i * 3] = c.r;
+      col[i * 3 + 1] = c.g;
+      col[i * 3 + 2] = c.b;
     }
-    return positions;
+    return { positions: pos, colors: col };
   }, [count]);
 
   const ref = useRef<THREE.Points>(null);
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     if (ref.current) {
-      ref.current.rotation.y += delta * 0.035;
+      ref.current.rotation.z += delta * 0.018;
+      ref.current.rotation.y += delta * 0.025;
+      ref.current.rotation.x = THREE.MathUtils.lerp(
+        ref.current.rotation.x,
+        state.pointer.y * 0.06,
+        0.02
+      );
     }
   });
 
   return (
     <points ref={ref}>
       <bufferGeometry>
-        <bufferAttribute attach="attributes-position" args={[points, 3]} />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+        <bufferAttribute attach="attributes-color" args={[colors, 3]} />
       </bufferGeometry>
       <pointsMaterial
-        size={0.048}
-        color="#18C8D4"
+        size={0.042}
+        vertexColors
         transparent
-        opacity={0.68}
+        opacity={0.72}
         sizeAttenuation
       />
     </points>
@@ -193,24 +378,24 @@ export default function HeroRebootScene({ isMobile = false }: { isMobile?: boole
   return (
     <Canvas
       dpr={[1, 1.5]}
-      camera={{ position: [0, 0, isMobile ? 6.8 : 6.1], fov: 46 }}
+      camera={{ position: [0, 0, isMobile ? 6.8 : 6.0], fov: 44 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       className="w-full h-full"
     >
-      <ambientLight intensity={0.8} />
-      <pointLight position={[5, 5, 5]} intensity={1.9} color="#18C8D4" />
-      <pointLight position={[-5, -4, 4]} intensity={1.5} color="#70C900" />
-      <directionalLight position={[0, 6, 4]} intensity={0.8} color="#ffffff" />
+      <ambientLight intensity={0.75} />
+      <pointLight position={[4, 4, 6]} intensity={2.2} color="#18C8D4" />
+      <pointLight position={[-4, -3, 5]} intensity={1.7} color="#70C900" />
+      <directionalLight position={[0, 5, 5]} intensity={1.1} color="#ffffff" />
 
-      <RebootCoreAssembly isMobile={isMobile} />
-      <FloatingCodeParticles count={isMobile ? 70 : 170} />
+      <RebootCircuitReactor isMobile={isMobile} />
+      <BrandAtmosphereParticles count={isMobile ? 80 : 180} />
       <Sparkles
-        count={isMobile ? 24 : 60}
-        scale={[6.5, 4.8, 3.8]}
-        size={2.2}
-        speed={0.35}
-        color="#70C900"
-        opacity={0.65}
+        count={isMobile ? 22 : 52}
+        scale={[6.8, 5.2, 3.6]}
+        size={1.8}
+        speed={0.28}
+        color="#18C8D4"
+        opacity={0.55}
       />
     </Canvas>
   );

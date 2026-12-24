@@ -6,21 +6,27 @@ import { cn } from "@/lib/utils";
 interface TiltCardProps {
   children: React.ReactNode;
   className?: string;
-  glowColor?: "teal" | "lime";
+  glowColor?: "cyan" | "blue" | "violet" | "teal" | "lime";
   dark?: boolean;
+  animatedBorder?: boolean;
 }
 
 export function TiltCard({
   children,
   className,
-  glowColor = "teal",
-  dark = false,
+  glowColor = "cyan",
+  animatedBorder = true,
 }: TiltCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [transform, setTransform] = useState("perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)");
+  const [transform, setTransform] = useState(
+    "perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0px)"
+  );
   const [spotlight, setSpotlight] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) {
+      return;
+    }
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -29,24 +35,27 @@ export function TiltCard({
     const px = x / rect.width;
     const py = y / rect.height;
 
-    const rotateY = (px - 0.5) * 10;
-    const rotateX = (0.5 - py) * 10;
+    const rotateY = (px - 0.5) * 12;
+    const rotateX = (0.5 - py) * 12;
 
     setTransform(
-      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(6px)`
+      `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(10px)`
     );
     setSpotlight({ x: px * 100, y: py * 100, opacity: 1 });
   };
 
   const handleMouseLeave = () => {
-    setTransform("perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)");
+    setTransform("perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0px)");
     setSpotlight((prev) => ({ ...prev, opacity: 0 }));
   };
 
-  const radial =
-    glowColor === "lime"
-      ? "rgba(112, 201, 0, 0.22)"
-      : "rgba(24, 200, 212, 0.22)";
+  const glowMap = {
+    cyan: "rgba(34, 211, 238, 0.24)",
+    teal: "rgba(24, 200, 212, 0.24)",
+    blue: "rgba(59, 130, 246, 0.26)",
+    violet: "rgba(139, 92, 246, 0.25)",
+    lime: "rgba(112, 201, 0, 0.22)",
+  }[glowColor];
 
   return (
     <div
@@ -55,26 +64,40 @@ export function TiltCard({
       onMouseLeave={handleMouseLeave}
       style={{
         transform,
-        transition: "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+        transition: "transform 240ms cubic-bezier(0.22, 1, 0.36, 1)",
         transformStyle: "preserve-3d",
       }}
       className={cn(
-        "relative overflow-hidden rounded-2xl transition-shadow duration-300",
-        dark
-          ? "bg-[#0D203A]/80 border border-[#18C8D4]/20 hover:border-[#70C900]/45 shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
-          : "bg-white/90 border border-[#142E50]/10 hover:border-[#0799A5]/45 shadow-[0_10px_35px_rgba(20,46,80,0.06)] hover:shadow-[0_20px_50px_rgba(7,153,165,0.14)]",
+        "group relative overflow-hidden rounded-3xl glass-dark transition-all duration-300 hover:shadow-[0_24px_70px_rgba(6,182,212,0.18),0_0_32px_rgba(37,99,235,0.14)]",
+        animatedBorder && "glow-border-animated",
         className
       )}
     >
+      {/* Dynamic cursor-following volumetric spotlight */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: spotlight.opacity,
-          background: `radial-gradient(360px circle at ${spotlight.x}% ${spotlight.y}%, ${radial}, transparent 70%)`,
+          background: `radial-gradient(380px circle at ${spotlight.x}% ${spotlight.y}%, ${glowMap}, transparent 68%)`,
         }}
       />
-      <div className="relative z-10 h-full">{children}</div>
+
+      {/* Specular diagonal light reflection sweep */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        style={{
+          background: `linear-gradient(125deg, transparent 25%, rgba(255,255,255,0.07) ${Math.min(
+            80,
+            Math.max(20, spotlight.x)
+          )}%, transparent 78%)`,
+        }}
+      />
+
+      <div className="relative z-10 h-full flex flex-col justify-between">
+        {children}
+      </div>
     </div>
   );
 }

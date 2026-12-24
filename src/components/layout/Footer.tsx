@@ -1,158 +1,195 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Facebook,
+  Instagram,
+  Linkedin,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { SITE_CONFIG, getWhatsAppUrl } from "@/lib/utils";
+import { SERVICES } from "@/data/services";
+import { SITE_CONFIG, getGmailComposeUrl, getWhatsAppUrl } from "@/lib/utils";
 
-const QUICK_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Technologies", href: "/technologies" },
-  { label: "Projects", href: "/projects" },
-  { label: "Contact Us", href: "/contact" },
+const NAV_LINKS = [
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Technologies", href: "/#technologies" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Contact", href: "/#contact" },
 ];
 
-const CORE_SERVICES = [
-  { label: "Website Design & Development", href: "/services#website-design-development" },
-  { label: "Digital Marketing", href: "/services#digital-marketing" },
-  { label: "POS Systems", href: "/services#pos-systems" },
-  { label: "Android Mobile Apps", href: "/services#android-mobile-apps" },
-  { label: "ERP & Business Automation", href: "/services#erp-business-management" },
-  { label: "E-Commerce & Custom Software", href: "/services#ecommerce-development" },
+const SOCIAL_LINKS = [
+  {
+    name: "Facebook",
+    handle: SITE_CONFIG.socialHandle,
+    href: SITE_CONFIG.socials.facebook,
+    icon: Facebook,
+  },
+  {
+    name: "Instagram",
+    handle: SITE_CONFIG.socialHandle,
+    href: SITE_CONFIG.socials.instagram,
+    icon: Instagram,
+  },
+  {
+    name: "LinkedIn",
+    handle: SITE_CONFIG.socialHandle,
+    href: SITE_CONFIG.socials.linkedin,
+    icon: Linkedin,
+  },
 ];
 
 export function Footer() {
   return (
-    <footer className="relative bg-[#071222] text-slate-300 border-t border-[#18C8D4]/15 bg-circuit-grid-dark overflow-hidden">
-      {/* Subtle Top Glow */}
+    <footer className="relative bg-[#020611] text-slate-300 border-t border-cyan-400/15 bg-circuit-grid-dark overflow-hidden">
+      {/* Animated Top Horizon Light Beam */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[220px] bg-[#0799A5]/12 blur-[120px] rounded-full"
+        className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-[780px] h-[220px] bg-gradient-to-r from-blue-600/20 via-cyan-500/18 to-violet-600/20 blur-[120px] rounded-full"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-10">
-        {/* Top Conversion Banner */}
-        <div className="rounded-3xl glass-dark p-6 sm:p-8 mb-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-xl">
-            <span className="inline-flex items-center gap-2 text-xs font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-widest text-[#70C900]">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+        {/* 4-Column Futuristic Footer Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-5">
+            <BrandLogo size={48} showLegal variant="dark" />
+            <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
+              Transforming ideas into intelligent digital experiences through
+              innovation, technology, and creativity — websites, POS systems,
+              Android apps, ERP, automation, and digital growth.
+            </p>
+
+            {/* Availability Pill */}
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#70C900]/10 border border-[#70C900]/30 px-3.5 py-1.5 text-xs font-[family-name:var(--font-jetbrains-mono)] text-[#8FE81C]">
               <span className="w-2 h-2 rounded-full bg-[#70C900] animate-pulse" />
-              Ready to Launch?
-            </span>
-            <h2 className="font-[family-name:var(--font-space-grotesk)] text-2xl sm:text-3xl font-bold text-white">
-              Have a project in mind? Let&apos;s build it together.
-            </h2>
+              <span>Available for New Projects</span>
+            </div>
+
+            {/* Social Media Icon Row */}
+            <div className="flex items-center gap-3 pt-1">
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${social.name} (${social.handle})`}
+                  title={`${social.name} — ${social.handle}`}
+                  className="w-11 h-11 rounded-full bg-white/[0.05] border border-white/15 hover:border-cyan-400/70 hover:bg-cyan-400/15 text-slate-200 hover:text-cyan-300 flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(34,211,238,0.28)]"
+                >
+                  <social.icon className="w-5 h-5" />
+                </a>
+              ))}
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
-            <Link
-              href="/contact"
-              className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0799A5] to-[#70C900] px-6 py-3.5 text-sm font-bold text-[#071222] hover:shadow-[0_0_28px_rgba(112,201,0,0.45)] transition-all"
+
+          {/* Navigation Links */}
+          <div className="lg:col-span-2">
+            <h3 className="font-[family-name:var(--font-jetbrains-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300 mb-5">
+              Navigation
+            </h3>
+            <ul className="space-y-3 text-sm">
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="group inline-flex items-center gap-1.5 text-slate-300 hover:text-cyan-300 transition-colors"
+                  >
+                    <span>{link.label}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#70C900]" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Existing Services Column */}
+          <div className="lg:col-span-3">
+            <h3 className="font-[family-name:var(--font-jetbrains-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300 mb-5">
+              Our Services
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              {SERVICES.slice(0, 7).map((service) => (
+                <li key={service.id}>
+                  <Link
+                    href={`/services#${service.slug}`}
+                    className="text-slate-300 hover:text-cyan-300 transition-colors"
+                  >
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#70C900] hover:text-cyan-300 transition-colors pt-1"
+                >
+                  <span>View All 10 Services</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Direct Contact Column */}
+          <div className="lg:col-span-3 space-y-3">
+            <h3 className="font-[family-name:var(--font-jetbrains-mono)] text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300 mb-5">
+              Contact Info
+            </h3>
+            <a
+              href={getGmailComposeUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-3 rounded-2xl bg-white/[0.04] border border-white/10 p-3 text-sm hover:border-cyan-400/50 hover:bg-white/[0.07] transition-all"
             >
-              <span>Request a Quote</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
+              <Mail className="w-4 h-4 text-cyan-300 shrink-0" />
+              <span className="truncate text-slate-200 group-hover:text-white">
+                {SITE_CONFIG.email}
+              </span>
+            </a>
             <a
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 rounded-full bg-white/10 border border-white/15 px-5 py-3.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
+              className="group flex items-center gap-3 rounded-2xl bg-[#70C900]/10 border border-[#70C900]/30 p-3 text-sm hover:border-[#70C900]/65 hover:bg-[#70C900]/18 transition-all"
             >
-              <MessageCircle className="w-4 h-4 text-[#70C900]" />
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        {/* 4-Column Footer Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
-          {/* Brand */}
-          <div className="space-y-4">
-            <BrandLogo size={46} variant="dark" />
-            <p className="text-sm text-slate-400 leading-relaxed">
-              Future-ready digital engineering for modern businesses — from 3D web experiences and Android apps to POS systems, ERP, and growth marketing.
-            </p>
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#70C900]/10 border border-[#70C900]/30 px-3.5 py-1.5 text-xs font-[family-name:var(--font-jetbrains-mono)] text-[#70C900]">
-              <span className="w-2 h-2 rounded-full bg-[#70C900]" />
-              <span>Available for New Projects</span>
-            </div>
-          </div>
-
-          {/* Company Links */}
-          <div>
-            <h3 className="font-[family-name:var(--font-jetbrains-mono)] text-xs font-semibold uppercase tracking-widest text-[#18C8D4] mb-4">
-              Company
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              {QUICK_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-slate-300 hover:text-[#70C900] transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h3 className="font-[family-name:var(--font-jetbrains-mono)] text-xs font-semibold uppercase tracking-widest text-[#18C8D4] mb-4">
-              Core Solutions
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              {CORE_SERVICES.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-slate-300 hover:text-[#70C900] transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Cards */}
-          <div className="space-y-3">
-            <h3 className="font-[family-name:var(--font-jetbrains-mono)] text-xs font-semibold uppercase tracking-widest text-[#18C8D4] mb-4">
-              Get in Touch
-            </h3>
-            <a
-              href={`mailto:${SITE_CONFIG.email}`}
-              className="flex items-center gap-3 rounded-2xl bg-white/5 border border-white/10 p-3 text-sm hover:border-[#18C8D4]/40 transition-colors"
-            >
-              <Mail className="w-4 h-4 text-[#18C8D4] shrink-0" />
-              <span className="truncate text-slate-200">{SITE_CONFIG.email}</span>
+              <Phone className="w-4 h-4 text-[#8FE81C] shrink-0" />
+              <div className="min-w-0">
+                <div className="text-white font-semibold">{SITE_CONFIG.phone}</div>
+                <div className="text-[10px] font-[family-name:var(--font-jetbrains-mono)] text-[#8FE81C]">
+                  Tap to chat on WhatsApp
+                </div>
+              </div>
             </a>
             <a
-              href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
-              className="flex items-center gap-3 rounded-2xl bg-white/5 border border-white/10 p-3 text-sm hover:border-[#70C900]/40 transition-colors"
+              href={SITE_CONFIG.locationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-start gap-3 rounded-2xl bg-white/[0.04] border border-white/10 p-3 text-sm hover:border-violet-400/55 hover:bg-white/[0.07] transition-all"
             >
-              <Phone className="w-4 h-4 text-[#70C900] shrink-0" />
-              <span className="text-slate-200">{SITE_CONFIG.phone}</span>
-            </a>
-            <div className="flex items-start gap-3 rounded-2xl bg-white/5 border border-white/10 p-3 text-sm">
-              <MapPin className="w-4 h-4 text-[#18C8D4] shrink-0 mt-0.5" />
-              <span className="text-slate-300 text-xs leading-relaxed">
+              <MapPin className="w-4 h-4 text-violet-300 shrink-0 mt-0.5" />
+              <span className="text-slate-300 group-hover:text-white text-xs leading-relaxed">
                 {SITE_CONFIG.location}
               </span>
-            </div>
+            </a>
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.</p>
+        {/* Bottom Copyright Bar */}
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <p>
+            © {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
+          </p>
           <p className="font-[family-name:var(--font-jetbrains-mono)] text-slate-400">
-            Engineered with Precision • Navy • Lime • Teal
+            We Reboot The Future • Engineered for Performance
           </p>
         </div>
       </div>

@@ -1,31 +1,51 @@
 @import "tailwindcss";
 
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 :root {
   --font-space-grotesk: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-jakarta: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
   --font-jetbrains-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
-  --navy-primary: #142e50;
+
+  /* Core Futuristic Dark Surfaces */
+  --space-black: #030712;
+  --space-obsidian: #050b18;
   --navy-obsidian: #071222;
-  --navy-surface: #0d203a;
-  --lime-electric: #70c900;
-  --lime-deep: #4e8f00;
+  --navy-surface: #0b1930;
+  --navy-elevated: #112545;
+  --navy-primary: #142e50;
+
+  /* Futuristic Lighting & Brand Accents */
+  --electric-blue: #3b82f6;
+  --electric-cyan: #22d3ee;
+  --subtle-violet: #8b5cf6;
   --teal-circuit: #0799a5;
   --teal-glow: #18c8d4;
-  --surface-white: #ffffff;
-  --surface-ice: #f3f8fc;
-  --text-slate: #475569;
+  --lime-electric: #70c900;
+  --lime-deep: #4e8f00;
+
+  /* Typography Contrast Tokens */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
   --text-ice: #cbd5e1;
 }
 
 @theme inline {
-  --color-navy-primary: var(--navy-primary);
+  --color-space-black: var(--space-black);
+  --color-space-obsidian: var(--space-obsidian);
   --color-navy-obsidian: var(--navy-obsidian);
   --color-navy-surface: var(--navy-surface);
-  --color-lime-electric: var(--lime-electric);
-  --color-lime-deep: var(--lime-deep);
+  --color-navy-primary: var(--navy-primary);
+  --color-electric-blue: var(--electric-blue);
+  --color-electric-cyan: var(--electric-cyan);
+  --color-subtle-violet: var(--subtle-violet);
   --color-teal-circuit: var(--teal-circuit);
   --color-teal-glow: var(--teal-glow);
-  --color-surface-ice: var(--surface-ice);
+  --color-lime-electric: var(--lime-electric);
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-space-grotesk), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -34,69 +54,684 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  background-color: var(--space-black);
+  color-scheme: dark;
 }
 
 body {
-  background-color: var(--navy-obsidian);
-  color: var(--navy-primary);
+  background-color: var(--space-black);
+  color: var(--text-primary);
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Signature Reboot Gradients */
-.text-reboot-gradient {
-  background: linear-gradient(135deg, #18c8d4 0%, #0799a5 40%, #70c900 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #030712;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1d4ed8 0%, #06b6d4 55%, #7c3aed 100%);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #3b82f6 0%, #22d3ee 55%, #8b5cf6 100%);
 }
 
-.text-reboot-gradient-light {
-  background: linear-gradient(135deg, #142e50 0%, #0799a5 55%, #4e8f00 100%);
+/* ============================================================
+   3D METALLIC TYPOGRAPHY, GLASS LIGHT SWEEP & HOLOGRAPHIC SYSTEM
+   ============================================================ */
+
+/* Left-to-right dual glass-metallic sweep (62% silky visible glide, 38% calm rest) */
+@keyframes metallic-dual-sweep {
+  0% {
+    background-position: 108% 0%, 116% 0%, 50% 50%;
+  }
+  62% {
+    background-position: -8% 0%, -16% 0%, 50% 50%;
+  }
+  100% {
+    background-position: -8% 0%, -16% 0%, 50% 50%;
+  }
+}
+
+/* Synchronized single-beam sweep for standalone .text-shine */
+@keyframes text-glass-sweep {
+  0% {
+    background-position: 108% 0%, 50% 50%;
+  }
+  62% {
+    background-position: -8% 0%, 50% 50%;
+  }
+  100% {
+    background-position: -8% 0%, 50% 50%;
+  }
+}
+
+/* Single-layer beam sweep for localized letter-glow & CTA shine */
+@keyframes text-glow-beam-sweep {
+  0% {
+    background-position: 108% 0%;
+  }
+  62% {
+    background-position: -8% 0%;
+  }
+  100% {
+    background-position: -8% 0%;
+  }
+}
+
+/* Subtle ambient cyan rim bloom synced to the beam crossing the letters */
+@keyframes metallic-cyan-aura {
+  0%, 100% {
+    filter: drop-shadow(0 2px 8px rgba(14, 165, 233, 0.16));
+  }
+  30% {
+    filter: drop-shadow(0 0 22px rgba(34, 211, 238, 0.52)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.34));
+  }
+  62% {
+    filter: drop-shadow(0 2px 8px rgba(14, 165, 233, 0.16));
+  }
+}
+
+/* Fluid holographic iridescent refraction + traveling crystal reflection */
+@keyframes holographic-refract-3 {
+  0% {
+    background-position: 50% 50%, 108% 0%, 0% 50%;
+  }
+  62% {
+    background-position: 50% 50%, -8% 0%, 100% 50%;
+  }
+  100% {
+    background-position: 50% 50%, -8% 0%, 0% 50%;
+  }
+}
+
+/* Interactive cursor spotlight + synchronized glass light sweep */
+@keyframes interactive-sweep {
+  0% {
+    background-position: 50% 50%, 108% 0%, 116% 0%, 50% 50%;
+  }
+  62% {
+    background-position: 50% 50%, -8% 0%, -16% 0%, 50% 50%;
+  }
+  100% {
+    background-position: 50% 50%, -8% 0%, -16% 0%, 50% 50%;
+  }
+}
+
+/* 0. STANDALONE GLASS-LIKE LIGHT-SWEEP TEXT (.text-shine) */
+.text-shine {
+  color: #cbd5e1;
+  background-image:
+    linear-gradient(
+      110deg,
+      transparent 40%,
+      rgba(56, 189, 248, 0.65) 45.5%,
+      rgba(255, 255, 255, 1) 49.2%,
+      #ffffff 50.8%,
+      rgba(165, 243, 252, 0.92) 53.5%,
+      rgba(56, 189, 248, 0.5) 56%,
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      #c6d8ec 0%,
+      #8da8c7 52%,
+      #acc5e0 100%
+    );
+  background-size: 260% 100%, 100% 100%;
+  background-position: 108% 0%, 50% 50%;
+  background-repeat: no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  animation:
+    text-glass-sweep 3.6s cubic-bezier(0.38, 0, 0.22, 1) infinite,
+    metallic-cyan-aura 3.6s ease-in-out infinite;
+  will-change: background-position;
+}
+
+/* Letter-localized blurred glow layer (travels letter-by-letter strictly with the shine beam) */
+.text-shine-glow-layer {
   color: transparent;
+  background-image: linear-gradient(
+    110deg,
+    transparent 42%,
+    rgba(34, 211, 238, 0.85) 46.8%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(34, 211, 238, 0.85) 53.2%,
+    transparent 58%
+  );
+  background-size: 260% 100%;
+  background-position: 108% 0%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: blur(6px);
+  opacity: 0.88;
+  user-select: none;
+  pointer-events: none;
+  animation: text-glow-beam-sweep 3.6s cubic-bezier(0.38, 0, 0.22, 1) infinite;
+  will-change: background-position;
+}
+
+/* 1. ADVANCED 3D METALLIC CHROME SHINE (High-contrast brushed titanium + unmistakable glass sweep) */
+.text-metallic-shine {
+  color: #cbd5e1;
+  background-image:
+    /* Layer 1: Bright glass-like white + light-cyan specular beam */
+    linear-gradient(
+      110deg,
+      transparent 40%,
+      rgba(56, 189, 248, 0.65) 45.5%,
+      rgba(255, 255, 255, 1) 49.2%,
+      #ffffff 50.8%,
+      rgba(186, 230, 253, 0.96) 53.2%,
+      rgba(34, 211, 238, 0.55) 55.8%,
+      transparent 60%
+    ),
+    /* Layer 2: Trailing secondary glass bounce reflection */
+    linear-gradient(
+      110deg,
+      transparent 32%,
+      rgba(147, 197, 253, 0.42) 35.8%,
+      rgba(255, 255, 255, 0.62) 37.6%,
+      rgba(56, 189, 248, 0.3) 39.4%,
+      transparent 42.5%
+    ),
+    /* Layer 3: Sleek brushed titanium/steel base (high contrast so white shine pops unmistakably) */
+    linear-gradient(
+      180deg,
+      #bfd3e8 0%,
+      #96b1cf 26%,
+      #6f91b8 50%,
+      #58799e 56%,
+      #8fb1d4 78%,
+      #53addf 100%
+    );
+  background-size: 260% 100%, 260% 100%, 100% 100%;
+  background-position: 108% 0%, 116% 0%, 50% 50%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  animation:
+    metallic-dual-sweep 3.6s cubic-bezier(0.38, 0, 0.22, 1) infinite,
+    metallic-cyan-aura 3.6s ease-in-out infinite;
+  will-change: background-position;
+}
+
+/* 2. CINEMATIC LIGHT SWEEP (Feathered white-to-cyan reflection strictly inside letters) */
+.text-cinematic-glow {
+  --lx: 50%;
+  --ly: 42%;
+  --li: 0;
+  color: #bae6fd;
+  background-image:
+    radial-gradient(
+      circle 150px at var(--lx) var(--ly),
+      rgba(255, 255, 255, calc(0.92 * var(--li))) 0%,
+      rgba(34, 211, 238, calc(0.45 * var(--li))) 34%,
+      transparent 70%
+    ),
+    linear-gradient(
+      108deg,
+      transparent 41%,
+      rgba(34, 211, 238, 0.65) 45.8%,
+      rgba(255, 255, 255, 1) 49.2%,
+      #ffffff 50.8%,
+      rgba(34, 211, 238, 0.65) 54.2%,
+      transparent 59%
+    ),
+    linear-gradient(
+      108deg,
+      transparent 33.5%,
+      rgba(165, 243, 252, 0.38) 37.2%,
+      transparent 41%
+    ),
+    linear-gradient(
+      180deg,
+      #a8d5f5 0%,
+      #64b5e6 48%,
+      #2ba4e6 82%,
+      #0284c7 100%
+    );
+  background-size: 100% 100%, 260% 100%, 260% 100%, 100% 100%;
+  background-position: 50% 50%, 108% 0%, 116% 0%, 50% 50%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  animation:
+    interactive-sweep 3.6s cubic-bezier(0.38, 0, 0.22, 1) infinite,
+    metallic-cyan-aura 3.6s ease-in-out infinite;
+  will-change: background-position;
+}
+
+/* 3. HOLOGRAPHIC REFRACTION TEXT (Elegant blue/cyan/silver/violet iridescent finish) */
+.text-holographic {
+  --lx: 50%;
+  --ly: 42%;
+  --li: 0;
+  color: #bae6fd;
+  background-image:
+    radial-gradient(
+      circle 160px at var(--lx) var(--ly),
+      rgba(255, 255, 255, calc(0.9 * var(--li))) 0%,
+      rgba(196, 181, 253, calc(0.45 * var(--li))) 28%,
+      rgba(34, 211, 238, calc(0.32 * var(--li))) 48%,
+      transparent 72%
+    ),
+    linear-gradient(
+      110deg,
+      transparent 40.5%,
+      rgba(165, 243, 252, 0.58) 45.5%,
+      rgba(255, 255, 255, 1) 49.2%,
+      #ffffff 50.8%,
+      rgba(103, 232, 249, 0.58) 54.5%,
+      transparent 59.5%
+    ),
+    linear-gradient(
+      118deg,
+      #84b5e6 0%,
+      #4f97f5 20%,
+      #14b8d4 40%,
+      #9575f5 56%,
+      #9bbcd9 74%,
+      #2ba4e6 90%,
+      #65b800 100%
+    );
+  background-size: 100% 100%, 260% 100%, 220% 220%;
+  background-position: 50% 50%, 108% 0%, 0% 50%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.24)) drop-shadow(0 0 22px rgba(139, 92, 246, 0.14));
+  animation: holographic-refract-3 3.6s cubic-bezier(0.38, 0, 0.22, 1) infinite;
+  will-change: background-position;
+}
+
+/* 4. TRUE 3D TYPOGRAPHY DEPTH (Refined metallic bevel + stepped dark sapphire extrusion + blue aura) */
+.text-3d-depth {
+  color: #dbe7f4;
+  text-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.34),
+    0 1px 0 #1e293b,
+    0 2px 0 #152238,
+    0 3px 0 #0e182b,
+    0 4px 0 #091120,
+    0 5px 0 #050a14,
+    0 10px 22px rgba(2, 6, 23, 0.78),
+    0 0 22px rgba(56, 189, 248, 0.2);
+}
+
+/* Dedicated back extrusion layer paired behind transparent clipped chrome text */
+.text-3d-extrusion-back {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow:
+    0 1px 0 #162542,
+    0 2px 0 #101c34,
+    0 3px 0 #0b1427,
+    0 4px 0 #070e1c,
+    0 5px 0 #040812,
+    0 12px 26px rgba(2, 6, 23, 0.85),
+    0 0 28px rgba(34, 211, 238, 0.2);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* 5. INTERACTIVE 3D CURSOR-RESPONSIVE METALLIC LIGHTING */
+.text-interactive-light {
+  --lx: 50%;
+  --ly: 42%;
+  --li: 0;
+  color: #cbd5e1;
+  background-image:
+    /* Cursor-tracking dynamic radial specular highlight clipped inside letters */
+    radial-gradient(
+      circle 170px at var(--lx) var(--ly),
+      rgba(255, 255, 255, calc(0.95 * var(--li))) 0%,
+      rgba(186, 230, 253, calc(0.68 * var(--li))) 24%,
+      rgba(34, 211, 238, calc(0.35 * var(--li))) 46%,
+      transparent 72%
+    ),
+    /* Primary glass-like white + light-cyan traveling reflection beam */
+    linear-gradient(
+      110deg,
+      transparent 40%,
+      rgba(56, 189, 248, 0.68) 45.5%,
+      rgba(255, 255, 255, 1) 49.2%,
+      #ffffff 50.8%,
+      rgba(186, 230, 253, 0.96) 53.2%,
+      rgba(34, 211, 238, 0.56) 55.8%,
+      transparent 60%
+    ),
+    /* Secondary trailing metallic bounce reflection */
+    linear-gradient(
+      110deg,
+      transparent 32%,
+      rgba(147, 197, 253, 0.42) 35.8%,
+      rgba(255, 255, 255, 0.6) 37.6%,
+      rgba(56, 189, 248, 0.28) 39.4%,
+      transparent 42.5%
+    ),
+    /* Sleek brushed chrome / icy steel metallic base */
+    linear-gradient(
+      180deg,
+      #bfd3e8 0%,
+      #94b0ce 26%,
+      #6a8eb5 50%,
+      #547498 56%,
+      #8ab0d4 78%,
+      #4ca9de 100%
+    );
+  background-size: 100% 100%, 260% 100%, 260% 100%, 100% 100%;
+  background-position: 50% 50%, 108% 0%, 116% 0%, 50% 50%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  animation:
+    interactive-sweep 3.6s cubic-bezier(0.38, 0, 0.22, 1) infinite,
+    metallic-cyan-aura 3.6s ease-in-out infinite;
+  will-change: background-position;
+}
+
+/* Preserve clean legible selection on clipped metallic text */
+.text-shine::selection,
+.text-metallic-shine::selection,
+.text-cinematic-glow::selection,
+.text-holographic::selection,
+.text-interactive-light::selection {
+  -webkit-text-fill-color: #020617;
+  background: #22d3ee;
+}
+
+@keyframes cta-ink-sweep {
+  0% {
+    background-position: 100% 0%;
+  }
+  62% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+/* High-legibility metallic ink gleam on bright primary CTA buttons (100% covered at every frame) */
+.text-shimmer-cta {
+  color: #020617;
+  background-image: linear-gradient(
+    110deg,
+    #020617 0%,
+    #020617 42%,
+    #1e3a8a 48%,
+    #0f172a 50%,
+    #1e3a8a 52%,
+    #020617 58%,
+    #020617 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 0%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  animation: cta-ink-sweep 3.6s cubic-bezier(0.38, 0, 0.22, 1) infinite;
+  will-change: background-position;
+}
+
+/* Backwards-compatible aliases mapped to the upgraded 3D typography classes */
+.text-shimmer-hero {
+  color: #e2e8f0;
+  background-image:
+    linear-gradient(
+      112deg,
+      transparent 44%,
+      rgba(34, 211, 238, 0.36) 47.4%,
+      rgba(255, 255, 255, 0.98) 49.4%,
+      #ffffff 50%,
+      rgba(224, 242, 254, 0.94) 50.8%,
+      rgba(34, 211, 238, 0.32) 52.8%,
+      transparent 56.2%
+    ),
+    linear-gradient(
+      112deg,
+      transparent 35%,
+      rgba(147, 197, 253, 0.28) 38.2%,
+      rgba(255, 255, 255, 0.44) 39.8%,
+      rgba(56, 189, 248, 0.22) 41.4%,
+      transparent 44.5%
+    ),
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #e2e8f0 20%,
+      #bae6fd 44%,
+      #64748b 51%,
+      #cbd5e1 66%,
+      #7dd3fc 86%,
+      #38bdf8 100%
+    );
+  background-size: 270% 100%, 270% 100%, 100% 100%;
+  background-position: 108% 0%, 118% 0%, 50% 50%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  animation:
+    metallic-dual-sweep 5.8s cubic-bezier(0.37, 0, 0.23, 1) infinite,
+    metallic-cyan-aura 5.8s ease-in-out infinite;
+}
+
+.text-shimmer-accent {
+  color: #e0f2fe;
+  background-image:
+    linear-gradient(
+      108deg,
+      transparent 45.5%,
+      rgba(34, 211, 238, 0.42) 48.2%,
+      rgba(255, 255, 255, 0.98) 49.7%,
+      #ffffff 50.2%,
+      rgba(34, 211, 238, 0.42) 51.8%,
+      transparent 54.5%
+    ),
+    linear-gradient(
+      180deg,
+      #f8fafc 0%,
+      #bae6fd 42%,
+      #38bdf8 76%,
+      #0284c7 100%
+    );
+  background-size: 280% 100%, 100% 100%;
+  background-position: 105% 0%, 50% 50%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation:
+    cinematic-beam-sweep 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite,
+    cinematic-beam-glow 5.2s ease-in-out infinite;
+}
+
+.text-shimmer-subtle {
+  color: #e2e8f0;
+  background-image:
+    linear-gradient(
+      110deg,
+      transparent 45%,
+      rgba(255, 255, 255, 0.92) 50%,
+      transparent 55%
+    ),
+    linear-gradient(180deg, #ffffff 0%, #cbd5e1 52%, #7dd3fc 100%);
+  background-size: 260% 100%, 100% 100%;
+  background-position: 105% 0%, 50% 50%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: cinematic-beam-sweep 6.4s ease-in-out infinite;
+}
+
+/* Signature Static Futuristic Gradients */
+.text-reboot-gradient {
+  background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 45%, #a78bfa 78%, #70c900 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .bg-reboot-gradient {
-  background: linear-gradient(135deg, #0799a5 0%, #70c900 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #06b6d4 52%, #7c3aed 100%);
+}
+
+/* ============================================================
+   FUTURISTIC ATMOSPHERIC BACKGROUNDS
+   ============================================================ */
+.bg-cosmos {
+  background-color: #030712;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 72% 24%, rgba(37, 99, 235, 0.22) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 50% at 18% 72%, rgba(124, 58, 237, 0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 50% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 65%);
 }
 
 .bg-deep-space {
-  background: radial-gradient(circle at 65% 32%, rgba(7, 153, 165, 0.2) 0%, rgba(20, 46, 80, 0.55) 35%, #071222 72%);
-  background-color: #071222;
+  background-color: #040916;
+  background-image:
+    radial-gradient(circle at 68% 30%, rgba(34, 211, 238, 0.16) 0%, rgba(29, 78, 216, 0.18) 30%, rgba(4, 9, 22, 0.96) 72%),
+    radial-gradient(circle at 18% 78%, rgba(139, 92, 246, 0.14) 0%, transparent 55%);
 }
 
-/* Architectural Circuit Grid */
 .bg-circuit-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(24, 200, 212, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 200, 212, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-.bg-circuit-grid-light {
+.bg-perspective-grid {
   background-image:
-    linear-gradient(to right, rgba(20, 46, 80, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 46, 80, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(34, 211, 238, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.11) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, #000 30%, transparent 80%);
 }
 
-/* Glassmorphism Surfaces */
+/* ============================================================
+   PREMIUM GLASSMORPHISM & ANIMATED GLOWING BORDERS
+   ============================================================ */
 .glass-dark {
-  background: rgba(13, 32, 58, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(24, 200, 212, 0.16);
+  background: linear-gradient(145deg, rgba(13, 27, 52, 0.72) 0%, rgba(5, 11, 24, 0.84) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
-.glass-light {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(20, 46, 80, 0.09);
+.glass-panel-strong {
+  background: linear-gradient(155deg, rgba(15, 28, 56, 0.84) 0%, rgba(6, 12, 26, 0.92) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 25px 70px rgba(0, 0, 0, 0.55);
+}
+
+@keyframes spin-border {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.glow-border-animated {
+  position: relative;
+}
+
+.glow-border-animated::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0deg,
+    rgba(34, 211, 238, 0.65) 55deg,
+    rgba(59, 130, 246, 0.8) 110deg,
+    rgba(139, 92, 246, 0.65) 160deg,
+    transparent 215deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.35;
+  transition: opacity 0.35s ease;
+  animation: spin-border 7s linear infinite;
+  pointer-events: none;
+}
+
+.glow-border-animated:hover::before {
+  opacity: 1;
+}
+
+/* ============================================================
+   BUTTON SHEEN & AMBIENT KEYFRAMES
+   ============================================================ */
+@keyframes button-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-24deg);
+  }
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-24deg);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  animation: button-sheen 0.85s ease-out;
 }
 
 /* Marquee Ticker */
@@ -112,25 +747,25 @@ body {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 32s linear infinite;
+  animation: marquee 34s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Floating 3D Fallback Animation */
+/* Ambient Float & Pulse Rings */
 @keyframes float-slow {
   0%, 100% {
     transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateY(-10px) rotate(1.5deg);
+    transform: translateY(-12px) rotate(1.5deg);
   }
 }
 
 .animate-float-slow {
-  animation: float-slow 5.5s ease-in-out infinite;
+  animation: float-slow 6s ease-in-out infinite;
 }
 
 @keyframes pulse-ring {
@@ -139,11 +774,11 @@ body {
     opacity: 0.7;
   }
   70% {
-    transform: scale(1.12);
+    transform: scale(1.18);
     opacity: 0;
   }
   100% {
-    transform: scale(1.12);
+    transform: scale(1.18);
     opacity: 0;
   }
 }
@@ -152,7 +787,28 @@ body {
   animation: pulse-ring 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
 }
 
-/* Hide scrollbars cleanly for mobile horizontal carousels */
+@keyframes beam-travel {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-beam-travel {
+  animation: beam-travel 6s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -161,14 +817,485 @@ body {
   scrollbar-width: none;
 }
 
-/* Respect user motion preferences */
+/* Accessibility: Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .text-shine,
+  .text-shine-glow-layer,
+  .text-metallic-shine,
+  .text-cinematic-glow,
+  .text-holographic,
+  .text-interactive-light,
+  .text-shimmer-hero,
+  .text-shimmer-accent,
+  .text-shimmer-subtle,
+  .text-shimmer-cta,
+  .glow-border-animated::before,
   .animate-marquee,
   .animate-float-slow,
-  .animate-pulse-ring {
+  .animate-pulse-ring,
+  .animate-beam-travel {
     animation: none !important;
   }
+  .text-shine-glow-layer {
+    opacity: 0 !important;
+  }
+}
+
+/* ============================================================
+   PREMIUM FUTURISTIC LIGHT MODE THEME (html.light)
+   Harmonized to REBOOT INNOVATIONS Deep Navy • Circuit Teal • Lime
+   ============================================================ */
+html.light {
+  color-scheme: light;
+  background-color: #f4f8fc;
+}
+
+html.light body {
+  background-color: #f4f8fc;
+  color: #0f2442;
+}
+
+/* Smooth theme transition on root surfaces */
+body,
+section,
+header nav,
+footer,
+.glass-dark,
+.glass-panel-strong {
+  transition: background-color 260ms ease, border-color 260ms ease, color 200ms ease, box-shadow 260ms ease;
+}
+
+/* Hide screen-blended dark cursor spotlight in light mode */
+html.light .cursor-spotlight {
+  opacity: 0 !important;
+}
+
+/* Light Scrollbar */
+html.light ::-webkit-scrollbar-track {
+  background: #e6eef7;
+}
+
+/* Light Atmospheric Canvas & Sections */
+html.light .bg-cosmos {
+  background-color: #f5f9fd;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 74% 24%, rgba(7, 153, 165, 0.11) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 50% at 18% 76%, rgba(112, 201, 0, 0.08) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 45% at 50% 45%, rgba(37, 99, 235, 0.06) 0%, transparent 62%);
+}
+
+html.light .bg-deep-space {
+  background-color: #edf4fb;
+  background-image:
+    radial-gradient(circle at 68% 30%, rgba(24, 200, 212, 0.1) 0%, rgba(20, 46, 80, 0.035) 38%, rgba(237, 244, 251, 0.98) 74%);
+}
+
+html.light .bg-circuit-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(20, 46, 80, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 46, 80, 0.045) 1px, transparent 1px);
+}
+
+html.light .bg-perspective-grid {
+  background-image:
+    linear-gradient(to right, rgba(7, 153, 165, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 46, 80, 0.08) 1px, transparent 1px);
+}
+
+/* Section & Shell Dark Surface Remapping */
+html.light :is(.bg-\[\#030712\], .bg-\[\#040915\], .bg-\[\#020611\], .bg-\[\#050B18\]):not(.keep-dark):not(.keep-dark *) {
+  background-color: #f5f9fd !important;
+}
+
+html.light footer {
+  background-color: #eaf2fa !important;
+  border-top-color: rgba(20, 46, 80, 0.12) !important;
+}
+
+/* Floating Navbar & Active Pill in Light Mode */
+html.light header nav {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(20, 46, 80, 0.14) !important;
+  box-shadow: 0 10px 30px rgba(15, 36, 66, 0.08), 0 1px 3px rgba(15, 36, 66, 0.05) !important;
+}
+
+html.light .nav-active-pill {
+  background: linear-gradient(135deg, rgba(7, 153, 165, 0.14) 0%, rgba(20, 46, 80, 0.08) 100%) !important;
+  border-color: rgba(7, 153, 165, 0.38) !important;
+  box-shadow: none !important;
+}
+
+/* Crystal White Glassmorphism Cards & Clean Architectural Shadows */
+html.light .glass-dark:not(.keep-dark):not(.keep-dark *) {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 250, 254, 0.94) 100%) !important;
+  border-color: rgba(20, 46, 80, 0.11) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 8px 24px rgba(15, 36, 66, 0.06),
+    0 2px 6px rgba(15, 36, 66, 0.04) !important;
+}
+
+html.light .glass-dark:not(.keep-dark):not(.keep-dark *):hover {
+  border-color: rgba(7, 153, 165, 0.38) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 18px 38px rgba(15, 36, 66, 0.1),
+    0 4px 12px rgba(7, 153, 165, 0.08) !important;
+}
+
+html.light .glass-panel-strong:not(.keep-dark):not(.keep-dark *) {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(243, 248, 253, 0.96) 100%) !important;
+  border-color: rgba(20, 46, 80, 0.13) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 14px 36px rgba(15, 36, 66, 0.08),
+    0 2px 8px rgba(15, 36, 66, 0.04) !important;
+}
+
+/* Soften rotating conic border glow in light mode so it looks sleek, never neon */
+html.light .glow-border-animated::before {
+  opacity: 0.14;
+}
+
+html.light .glow-border-animated:hover::before {
+  opacity: 0.48;
+}
+
+/* Replace heavy dark drop-shadows on floating pills & badges in light mode */
+html.light [class*="shadow-[0_12px_32px_rgba(0,0,0"]:not(.keep-dark):not(.keep-dark *),
+html.light [class*="shadow-[0_12px_28px_rgba(0,0,0"]:not(.keep-dark):not(.keep-dark *),
+html.light [class*="shadow-[0_18px_45px_rgba(0,0,0"]:not(.keep-dark):not(.keep-dark *) {
+  box-shadow: 0 10px 26px rgba(15, 36, 66, 0.12), 0 2px 6px rgba(15, 36, 66, 0.06) !important;
+}
+
+/* ============================================================
+   USER-FRIENDLY HIGH-CONTRAST LIGHT MODE BUTTONS
+   ============================================================ */
+
+/* Primary CTA Buttons: Deep Navy -> Circuit Teal gradient with Crisp White text */
+html.light .btn-primary-brand {
+  background-image: linear-gradient(135deg, #0f2442 0%, #163b6b 52%, #0799a5 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(15, 36, 66, 0.12) !important;
+  box-shadow: 0 10px 24px rgba(15, 36, 66, 0.2), 0 2px 6px rgba(7, 153, 165, 0.15) !important;
+}
+
+html.light .btn-primary-brand:hover {
+  background-image: linear-gradient(135deg, #142e50 0%, #0d4b7c 50%, #09b1bf 100%) !important;
+  box-shadow: 0 14px 30px rgba(15, 36, 66, 0.26), 0 4px 12px rgba(7, 153, 165, 0.22) !important;
+}
+
+html.light .btn-primary-brand,
+html.light .btn-primary-brand span,
+html.light .btn-primary-brand svg {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Clean bright specular sweep on white primary button text in Light Mode */
+html.light .btn-primary-brand .text-shimmer-cta {
+  background-image: linear-gradient(
+    110deg,
+    #ffffff 0%,
+    #ffffff 42%,
+    #a5f3fc 49%,
+    #ffffff 52%,
+    #ffffff 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Secondary CTA Buttons: Crisp White Surface + Solid Navy Border + Deep Navy Text */
+html.light .btn-secondary-brand {
+  background: #ffffff !important;
+  color: #0f2442 !important;
+  border: 1.5px solid rgba(20, 46, 80, 0.24) !important;
+  box-shadow: 0 6px 18px rgba(15, 36, 66, 0.08) !important;
+}
+
+html.light .btn-secondary-brand:hover {
+  background: #edf6fc !important;
+  border-color: #0799a5 !important;
+  box-shadow: 0 10px 24px rgba(7, 153, 165, 0.14) !important;
+}
+
+html.light .btn-secondary-brand span,
+html.light .btn-secondary-brand .text-shine {
+  color: #0f2442 !important;
+  -webkit-text-fill-color: #0f2442 !important;
+  background-image: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+html.light .btn-secondary-brand svg {
+  color: #0799a5 !important;
+}
+
+/* Active Filter Pills, Selected Service Chips & Gradient Action Links in Light Mode */
+html.light :is(button, a)[class*="from-blue-600"] {
+  background-image: linear-gradient(135deg, #0f2442 0%, #0799a5 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 18px rgba(15, 36, 66, 0.18) !important;
+}
+
+html.light :is(button, a)[class*="from-blue-600"]:hover {
+  background-image: linear-gradient(135deg, #142e50 0%, #09b1bf 100%) !important;
+  box-shadow: 0 10px 24px rgba(15, 36, 66, 0.24) !important;
+}
+
+html.light :is(button, a)[class*="from-blue-600"] :is(span, div, p, svg) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html.light :is(button, a)[class*="from-blue-600"] .text-slate-400 {
+  color: #cffafe !important;
+  -webkit-text-fill-color: #cffafe !important;
+}
+
+/* Translucent Cards, Badges, Icon Wells & Form Inputs in Light Mode */
+html.light :is(
+  .bg-white\/\[0\.03\],
+  .bg-white\/\[0\.04\],
+  .bg-white\/\[0\.05\],
+  .bg-white\/\[0\.06\],
+  .bg-white\/\[0\.07\],
+  .bg-white\/\[0\.08\],
+  .bg-white\/10,
+  .bg-\[\#050C1B\],
+  .bg-\[\#051022\]\/86,
+  .bg-\[\#051022\]\/88,
+  .bg-\[\#040A17\]\/80,
+  .bg-\[\#071429\]
+):not(.keep-dark):not(.keep-dark *) {
+  background-color: #ffffff !important;
+  border-color: rgba(20, 46, 80, 0.15) !important;
+}
+
+/* Form Inputs & Textareas in Light Mode: Clear Border, Crisp Text, Readable Placeholder */
+html.light input,
+html.light textarea {
+  background-color: #ffffff !important;
+  color: #0f2442 !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: inset 0 1px 2px rgba(15, 36, 66, 0.04);
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #64748b !important;
+}
+
+html.light input:focus,
+html.light textarea:focus {
+  border-color: #0799a5 !important;
+  box-shadow: 0 0 0 3px rgba(7, 153, 165, 0.16) !important;
+}
+
+/* WhatsApp Highlighted Card in Light Mode */
+html.light .bg-\[\#70C900\]\/10 {
+  background-color: rgba(112, 201, 0, 0.11) !important;
+  border-color: rgba(78, 143, 0, 0.32) !important;
+}
+
+html.light .bg-\[\#70C900\]\/15 {
+  background-color: rgba(112, 201, 0, 0.14) !important;
+  border-color: rgba(78, 143, 0, 0.34) !important;
+}
+
+html.light :is(
+  .border-white\/5,
+  .border-white\/8,
+  .border-white\/10,
+  .border-white\/12,
+  .border-white\/15
+):not(.keep-dark):not(.keep-dark *) {
+  border-color: rgba(20, 46, 80, 0.12) !important;
+}
+
+/* Crisp High-Contrast Typography in Light Mode (including opacity & hover variants) */
+html.light :is(
+  .text-white,
+  .text-slate-100,
+  .text-slate-200,
+  [class*="text-white/"],
+  [class*="text-slate-100/"],
+  [class*="text-slate-200/"]
+):not(.keep-dark):not(.keep-dark *):not(.btn-primary-brand):not(.btn-primary-brand *):not([class*="from-blue-600"]):not([class*="from-blue-600"] *) {
+  color: #0f2442 !important;
+}
+
+html.light :is(.text-slate-300, [class*="text-slate-300/"]):not(.keep-dark):not(.keep-dark *):not([class*="from-blue-600"] *) {
+  color: #334155 !important;
+}
+
+html.light :is(.text-slate-400, .text-slate-500, [class*="text-slate-400/"]):not(.keep-dark):not(.keep-dark *):not([class*="from-blue-600"] *) {
+  color: #475569 !important;
+}
+
+html.light :is(
+  .text-cyan-300,
+  .text-cyan-200,
+  .text-cyan-100,
+  .text-\[\#A5F3FC\],
+  [class*="text-cyan-300/"],
+  [class*="text-cyan-200/"]
+):not(.keep-dark):not(.keep-dark *) {
+  color: #0369a1 !important;
+}
+
+/* Prevent dark-mode light hover colors from washing out text in Light Mode */
+html.light .group:hover :is([class*="group-hover:text-white"], [class*="group-hover:text-slate-100"]):not(.keep-dark):not(.keep-dark *):not(.btn-primary-brand):not(.btn-primary-brand *) {
+  color: #0f2442 !important;
+}
+
+html.light .group:hover :is([class*="group-hover:text-cyan-200"], [class*="group-hover:text-cyan-300"]):not(.keep-dark):not(.keep-dark *) {
+  color: #0799a5 !important;
+}
+
+html.light [class*="hover:text-white"]:hover:not(.keep-dark):not(.keep-dark *):not(.btn-primary-brand):not(.btn-primary-brand *):not([class*="from-blue-600"]) {
+  color: #0f2442 !important;
+}
+
+html.light :is(.text-\[\#70C900\], .text-\[\#8FE81C\]):not(.keep-dark):not(.keep-dark *) {
+  color: #3f7a00 !important;
+}
+
+html.light :is(.text-violet-300):not(.keep-dark):not(.keep-dark *) {
+  color: #6d28d9 !important;
+}
+
+/* Light-Mode 3D Metallic, Cinematic & Holographic Typography:
+   Deep Navy-to-Sapphire metal with vibrant CYAN specular glint (NEVER vanishes into white!) */
+html.light .text-3d-depth {
+  color: #0f2442 !important;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 6px rgba(15, 36, 66, 0.1);
+}
+
+html.light .text-3d-extrusion-back {
+  text-shadow:
+    0 1px 0 rgba(15, 36, 66, 0.14),
+    0 2px 0 rgba(15, 36, 66, 0.09),
+    0 5px 12px rgba(15, 36, 66, 0.08);
+}
+
+/* Disable blurred white glow behind dark text in Light Mode so letters stay razor crisp */
+html.light .text-shine-glow-layer {
+  opacity: 0 !important;
+}
+
+html.light .text-metallic-shine,
+html.light .text-interactive-light {
+  color: #0f2442;
+  background-image:
+    /* Luminous Electric Cyan specular glint across Deep Navy metal (high visibility on light BG) */
+    linear-gradient(
+      110deg,
+      transparent 40%,
+      rgba(6, 182, 212, 0.55) 45.5%,
+      #38bdf8 49.4%,
+      #22d3ee 50.6%,
+      rgba(6, 182, 212, 0.55) 54.5%,
+      transparent 59%
+    ),
+    linear-gradient(
+      110deg,
+      transparent 33%,
+      rgba(59, 130, 246, 0.32) 37%,
+      transparent 41%
+    ),
+    linear-gradient(
+      180deg,
+      #09182e 0%,
+      #142e50 42%,
+      #1d4ed8 78%,
+      #0799a5 100%
+    );
+  background-size: 260% 100%, 260% 100%, 100% 100%;
+  filter: none !important;
+  animation: metallic-dual-sweep 3.8s cubic-bezier(0.38, 0, 0.22, 1) infinite;
+}
+
+html.light .text-cinematic-glow,
+html.light .text-shine {
+  color: #0369a1;
+  background-image:
+    linear-gradient(
+      110deg,
+      transparent 41%,
+      #38bdf8 49.2%,
+      #22d3ee 50.8%,
+      transparent 58.5%
+    ),
+    linear-gradient(
+      180deg,
+      #0f2442 0%,
+      #0369a1 55%,
+      #0799a5 100%
+    );
+  background-size: 260% 100%, 100% 100%;
+  filter: none !important;
+  animation: text-glass-sweep 3.8s cubic-bezier(0.38, 0, 0.22, 1) infinite;
+}
+
+html.light .text-holographic {
+  color: #0369a1;
+  background-image:
+    linear-gradient(
+      110deg,
+      transparent 42%,
+      #22d3ee 50%,
+      transparent 58%
+    ),
+    linear-gradient(
+      118deg,
+      #0f2442 0%,
+      #1d4ed8 28%,
+      #0799a5 54%,
+      #6d28d9 78%,
+      #3f7a00 100%
+    );
+  background-size: 260% 100%, 220% 220%;
+  background-position: 108% 0%, 0% 50%;
+  filter: none !important;
+  animation: text-glass-sweep 3.8s cubic-bezier(0.38, 0, 0.22, 1) infinite;
+}
+
+/* Keep Service Icon Wells crisp Navy-Teal with pure white icons in Light Mode */
+html.light .from-\[\#0F2447\] {
+  background-image: linear-gradient(135deg, #0f2442 0%, #0799a5 100%) !important;
+  border-color: rgba(15, 36, 66, 0.15) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 20px rgba(15, 36, 66, 0.16) !important;
+}
+
+html.light .from-\[\#0F2447\] svg {
+  color: #ffffff !important;
+}
+
+/* Keep Why/About/Contact Icon Badges crisp and distinct in Light Mode */
+html.light .bg-\[\#071429\] svg,
+html.light .bg-\[\#050C1B\] svg {
+  color: #0799a5 !important;
+}
+
+/* Clean Light Mobile Drawer Backdrop */
+html.light .bg-\[\#020612\]\/90 {
+  background-color: rgba(244, 248, 252, 0.94) !important;
+}
+
+/* Crisp Zero-Shadow Brand Wordmark in Light Mode */
+html.light .brand-wordmark,
+html.light .brand-wordmark * {
+  filter: none !important;
+  text-shadow: none !important;
 }

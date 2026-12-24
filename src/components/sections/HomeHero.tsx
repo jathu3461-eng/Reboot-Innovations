@@ -1,102 +1,200 @@
 "use client";
 
-import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, ArrowUpRight, ChevronDown, Sparkles } from "lucide-react";
 import { Hero3DWrapper } from "@/components/three/Hero3DWrapper";
+import { MetallicText } from "@/components/ui/MetallicText";
+import { MagneticButton } from "@/components/ui/MagneticButton";
 
-const HERO_STATS = [
-  { value: "10+", label: "Core Tech Solutions" },
+gsap.registerPlugin(ScrollTrigger);
+
+const HERO_METRICS = [
+  { value: "10", label: "Core Tech Solutions" },
+  { value: "12+", label: "Modern Frameworks" },
   { value: "100%", label: "Mobile-First 3D Craft" },
-  { value: "24/7", label: "Dedicated Support" },
 ];
 
 export function HomeHero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mqMotion.matches || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      if (stageRef.current) {
+        gsap.to(stageRef.current, {
+          yPercent: 10,
+          scale: 0.96,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        });
+      }
+
+      if (textRef.current) {
+        gsap.to(textRef.current, {
+          yPercent: 6,
+          opacity: 0.72,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="relative min-h-[100svh] flex flex-col justify-center overflow-hidden bg-deep-space bg-circuit-grid-dark pt-24 pb-12 sm:pt-28 sm:pb-16">
-      {/* Ambient Brand Glows */}
+    <section
+      id="home"
+      ref={sectionRef}
+      className="relative min-h-dvh flex flex-col justify-center overflow-hidden bg-cosmos bg-circuit-grid-dark pt-28 pb-16 sm:pt-32 sm:pb-20"
+    >
+      {/* Volumetric Ambient Lighting Orbs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-[#0799A5]/18 blur-[120px]"
+        className="pointer-events-none absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full bg-blue-600/20 blur-[140px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 right-0 w-[380px] h-[380px] rounded-full bg-[#70C900]/12 blur-[120px]"
+        className="pointer-events-none absolute top-1/4 right-[-80px] w-[480px] h-[480px] rounded-full bg-cyan-500/18 blur-[140px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-1/3 w-[440px] h-[440px] rounded-full bg-violet-600/16 blur-[140px]"
+      />
+
+      {/* Subtle Floating Geometric Accent Rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden lg:block absolute top-28 right-12 w-24 h-24 rounded-2xl border border-cyan-400/15 rotate-12 animate-float-slow"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden lg:block absolute bottom-24 left-10 w-16 h-16 rounded-full border border-violet-400/20 animate-float-slow"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-          {/* Left Content Column */}
-          <div className="lg:col-span-6 text-center lg:text-left space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+          {/* Left Editorial Typography & CTAs */}
+          <div
+            ref={textRef}
+            className="lg:col-span-6 text-center lg:text-left space-y-6"
+          >
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0D203A]/90 border border-[#18C8D4]/35 px-4 py-1.5 text-xs font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.18em] text-[#18C8D4]"
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex items-center gap-2.5 rounded-full bg-white/[0.05] backdrop-blur-xl border border-cyan-400/30 px-4 py-1.5 text-[11px] sm:text-xs font-[family-name:var(--font-jetbrains-mono)] uppercase tracking-[0.2em] shadow-[0_0_24px_rgba(34,211,238,0.16)]"
             >
               <Sparkles className="w-3.5 h-3.5 text-[#70C900]" />
-              <span>Next-Gen Digital Engineering</span>
+              <span className="text-cinematic-glow font-bold">
+                REBOOT INNOVATIONS (PVT) LTD
+              </span>
             </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 18 }}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08 }}
-              className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl lg:text-[62px] font-bold tracking-[-0.03em] leading-[1.06] text-white"
+              transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="relative"
             >
-              We Reboot Ideas Into{" "}
-              <span className="text-reboot-gradient">
-                Intelligent Digital Reality.
-              </span>
-            </motion.h1>
+              {/* Soft Volumetric Electric-Blue Backlight behind 3D Chrome Headline */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-6 -inset-y-4 rounded-full bg-radial from-cyan-400/18 via-blue-600/10 to-transparent blur-3xl"
+              />
+              <h1 className="relative font-[family-name:var(--font-space-grotesk)] font-bold tracking-[-0.04em] leading-[0.95] text-[clamp(2.9rem,7.2vw,5.75rem)] uppercase">
+                <MetallicText
+                  effect="metallic-shine"
+                  depth
+                  interactive
+                  className="block"
+                >
+                  WE REBOOT
+                </MetallicText>
+                <MetallicText
+                  effect="interactive-light"
+                  depth
+                  interactive
+                  className="block pb-2"
+                >
+                  THE FUTURE.
+                </MetallicText>
+              </h1>
+            </motion.div>
 
             <motion.p
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.16 }}
-              className="text-base sm:text-lg text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed"
+              transition={{ duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="text-base sm:text-lg lg:text-xl text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed"
             >
-              <strong className="text-white">REBOOT INNOVATIONS</strong> engineers futuristic
-              websites, high-ROI digital marketing, smart POS systems, Android mobile apps,
-              ERP, and custom software built to scale your business.
+              Transforming ideas into{" "}
+              <span className="text-holographic font-semibold">
+                intelligent digital experiences
+              </span>{" "}
+              through innovation, technology, and creativity.
             </motion.p>
 
-            {/* Primary & Secondary CTAs */}
+            {/* Two Premium Magnetic CTA Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.24 }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 pt-1"
+              transition={{ duration: 0.65, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4 pt-2"
             >
-              <Link
-                href="/contact"
-                className="group inline-flex items-center justify-center gap-2 min-h-[52px] rounded-full bg-gradient-to-r from-[#0799A5] to-[#70C900] px-7 py-3.5 text-sm sm:text-base font-bold text-[#071222] shadow-[0_0_32px_rgba(112,201,0,0.34)] hover:shadow-[0_0_44px_rgba(112,201,0,0.55)] transition-all duration-300 hover:scale-[1.02]"
+              <MagneticButton
+                href="#services"
+                variant="primary"
+                className="w-full sm:w-auto text-sm sm:text-base"
               >
-                <span>Start Your Project</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex items-center justify-center gap-2 min-h-[52px] rounded-full bg-white/8 backdrop-blur-md border border-white/20 px-7 py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-white/14 hover:border-[#18C8D4]/60 transition-all"
+                <span className="text-shimmer-cta font-extrabold tracking-wide">
+                  Explore Our Services
+                </span>
+                <ArrowUpRight className="w-4 h-4 text-[#020617] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </MagneticButton>
+
+              <MagneticButton
+                href="#contact"
+                variant="secondary"
+                className="w-full sm:w-auto text-sm sm:text-base"
               >
-                <span>Explore Services</span>
-                <ArrowUpRight className="w-4 h-4 text-[#70C900]" />
-              </Link>
+                <span className="text-shine font-bold">
+                  Let&apos;s Build Something
+                </span>
+                <ArrowRight className="w-4 h-4 text-cyan-300 transition-transform duration-300 group-hover:translate-x-1" />
+              </MagneticButton>
             </motion.div>
 
-            {/* Trust Stats Row */}
+            {/* Verified Capability Metrics */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.34 }}
-              className="pt-6 mt-4 border-t border-white/10 grid grid-cols-3 gap-3 sm:gap-6 max-w-lg mx-auto lg:mx-0"
+              transition={{ duration: 0.7, delay: 0.4 }}
+              className="pt-7 mt-4 border-t border-white/10 grid grid-cols-3 gap-4 sm:gap-6 max-w-lg mx-auto lg:mx-0"
             >
-              {HERO_STATS.map((stat) => (
+              {HERO_METRICS.map((stat) => (
                 <div key={stat.label}>
-                  <div className="font-[family-name:var(--font-space-grotesk)] text-2xl sm:text-3xl font-extrabold text-white">
-                    {stat.value}
+                  <div className="font-[family-name:var(--font-space-grotesk)] text-2xl sm:text-3xl font-extrabold tabular-nums">
+                    <span className="text-metallic-shine">{stat.value}</span>
                   </div>
-                  <div className="text-[11px] sm:text-xs font-[family-name:var(--font-jetbrains-mono)] text-slate-400 mt-0.5">
+                  <div className="text-[11px] sm:text-xs font-[family-name:var(--font-jetbrains-mono)] text-slate-400 mt-1">
                     {stat.label}
                   </div>
                 </div>
@@ -104,33 +202,34 @@ export function HomeHero() {
             </motion.div>
           </div>
 
-          {/* Right 3D Spatial Canvas Stage */}
+          {/* Right Interactive 3D Quantum Core Canvas */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
+            ref={stageRef}
+            initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.12 }}
-            className="lg:col-span-6 relative h-[320px] sm:h-[420px] lg:h-[540px] w-full"
+            transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 relative h-[340px] sm:h-[450px] lg:h-[580px] w-full"
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-6 rounded-full bg-radial from-[#0799A5]/22 via-[#142E50]/10 to-transparent blur-2xl"
+              className="pointer-events-none absolute inset-6 rounded-full bg-radial from-[#18C8D4]/18 via-[#0799A5]/10 to-transparent blur-3xl"
             />
             <Hero3DWrapper />
-            <div className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-[#071222]/80 border border-[#18C8D4]/25 px-3.5 py-1 font-[family-name:var(--font-jetbrains-mono)] text-[10px] tracking-widest text-slate-300 uppercase whitespace-nowrap">
-              Interactive 3D Core • Move Cursor to Orbit
+            <div className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-[#051022]/88 backdrop-blur-xl border border-[#18C8D4]/30 px-4 py-1.5 font-[family-name:var(--font-jetbrains-mono)] text-[10px] tracking-[0.2em] text-[#A5F3FC] uppercase whitespace-nowrap shadow-lg">
+              Interactive 3D Circuit Core • Move Cursor to Orbit
             </div>
           </motion.div>
         </div>
       </div>
 
-      {/* Scroll Down Cue */}
+      {/* Scroll Cue */}
       <a
-        href="#services-showcase"
-        aria-label="Scroll to featured services"
-        className="hidden sm:inline-flex items-center gap-1.5 absolute bottom-5 left-1/2 -translate-x-1/2 font-[family-name:var(--font-jetbrains-mono)] text-[10px] tracking-[0.25em] text-slate-400 hover:text-[#70C900] transition-colors uppercase"
+        href="#about"
+        aria-label="Scroll to About REBOOT INNOVATIONS"
+        className="hidden sm:inline-flex items-center gap-2 absolute bottom-6 left-1/2 -translate-x-1/2 font-[family-name:var(--font-jetbrains-mono)] text-[10px] tracking-[0.28em] text-slate-400 hover:text-cyan-300 transition-colors uppercase"
       >
-        <span>Scroll</span>
-        <ChevronDown className="w-4 h-4 animate-bounce" />
+        <span>Scroll to Explore</span>
+        <ChevronDown className="w-4 h-4 animate-bounce text-cyan-400" />
       </a>
     </section>
   );

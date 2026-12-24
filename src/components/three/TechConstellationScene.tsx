@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Sparkles } from "@react-three/drei";
@@ -28,70 +28,175 @@ function ConstellationNode({
   onSelect: (id: string) => void;
   isMobile: boolean;
 }) {
+  const groupRef = useRef<THREE.Group>(null);
   const meshRef = useRef<THREE.Mesh>(null);
+  const ringRef = useRef<THREE.Mesh>(null);
+  const beamGeometry = useMemo(() => {
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute(
+      "position",
+      new THREE.BufferAttribute(new Float32Array([0, 0, 0, 0, 0, 0]), 3)
+    );
+    return geom;
+  }, []);
+
   const angleBase = (index / total) * Math.PI * 2;
-  const radius = isMobile ? 1.7 : 2.15;
+  const radius = isMobile ? 1.85 : 2.3;
 
   useFrame((state, delta) => {
-    const t = state.clock.getElapsedTime() * 0.28 + angleBase;
+    const t = state.clock.getElapsedTime() * 0.25 + angleBase;
+    const x = Math.cos(t) * radius;
+    const z = Math.sin(t) * (radius * 0.68);
+    const y = Math.sin(t * 1.35 + index) * 0.55;
+
+    if (groupRef.current) {
+      groupRef.current.position.set(x, y, z);
+    }
+
+    const posAttr = beamGeometry.getAttribute("position") as THREE.BufferAttribute;
+    posAttr.setXYZ(1, x, y, z);
+    posAttr.needsUpdate = true;
+
     if (meshRef.current) {
-      meshRef.current.position.x = Math.cos(t) * radius;
-      meshRef.current.position.z = Math.sin(t) * (radius * 0.65);
-      meshRef.current.position.y = Math.sin(t * 1.4 + index) * 0.5;
-      meshRef.current.rotation.x += delta * (isActive ? 1.4 : 0.45);
-      meshRef.current.rotation.y += delta * (isActive ? 1.6 : 0.55);
+      meshRef.current.rotation.x += delta * (isActive ? 1.45 : 0.45);
+      meshRef.current.rotation.y += delta * (isActive ? 1.65 : 0.55);
+    }
+    if (ringRef.current) {
+      ringRef.current.rotation.z += delta * (isActive ? 1.8 : 0.6);
     }
   });
 
+  const nodeColor = isActive ? "#22D3EE" : item.accentHex;
+
   return (
-    <mesh ref={meshRef} onClick={() => onSelect(item.id)}>
-      <dodecahedronGeometry args={[isActive ? 0.36 : 0.24, 0]} />
-      <meshStandardMaterial
-        color={isActive ? "#70C900" : item.accentHex}
-        emissive={isActive ? "#70C900" : item.accentHex}
-        emissiveIntensity={isActive ? 1.4 : 0.65}
-        metalness={0.7}
-        roughness={0.2}
-        wireframe={!isActive}
-      />
-    </mesh>
+    <>
+      <lineSegments geometry={beamGeometry}>
+        <lineBasicMaterial
+          color={isActive ? "#22D3EE" : "#3B82F6"}
+          transparent
+          opacity={isActive ? 0.72 : 0.24}
+        />
+      </lineSegments>
+      <group ref={groupRef}>
+        <mesh ref={meshRef} onClick={() => onSelect(item.id)}>
+          <dodecahedronGeometry args={[isActive ? 0.36 : 0.23, 0]} />
+          <meshStandardMaterial
+            color={nodeColor}
+            emissive={nodeColor}
+            emissiveIntensity={isActive ? 1.6 : 0.7}
+            metalness={0.82}
+            roughness={0.18}
+            wireframe={!isActive}
+          />
+        </mesh>
+        {isActive && (
+          <mesh ref={ringRef} rotation={[Math.PI / 2, 0.3, 0]}>
+            <torusGeometry args={[0.52, 0.018, 12, 48]} />
+            <meshStandardMaterial
+              color="#70C900"
+              emissive="#70C900"
+              emissiveIntensity={1.4}
+            />
+          </mesh>
+        )}
+      </group>
+    </>
   );
 }
 
-function CentralCore() {
+function CentralCore({ isMobile }: { isMobile: boolean }) {
+  const rootRef = useRef<THREE.Group>(null);
   const meshRef = useRef<THREE.Mesh>(null);
-  const ringRef = useRef<THREE.Mesh>(null);
+  const ring1Ref = useRef<THREE.Mesh>(null);
+  const ring2Ref = useRef<THREE.Mesh>(null);
+  const ring3Ref = useRef<THREE.Mesh>(null);
 
-  useFrame((_, delta) => {
-    if (meshRef.current) {
-      meshRef.current.rotation.y += delta * 0.25;
-      meshRef.current.rotation.x += delta * 0.15;
+  useFrame((state, delta) => {
+    if (rootRef.current && !isMobile) {
+      rootRef.current.rotation.y = THREE.MathUtils.lerp(
+        rootRef.current.rotation.y,
+        state.pointer.x * 0.28,
+        0.04
+      );
+      rootRef.current.rotation.x = THREE.MathUtils.lerp(
+        rootRef.current.rotation.x,
+        -state.pointer.y * 0.2,
+        0.04
+      );
     }
-    if (ringRef.current) {
-      ringRef.current.rotation.z -= delta * 0.32;
+    if (meshRef.current) {
+      meshRef.current.rotation.y += delta * 0.28;
+      meshRef.current.rotation.x += delta * 0.16;
+    }
+    if (ring1Ref.current) {
+      ring1Ref.current.rotation.z -= delta * 0.34;
+    }
+    if (ring2Ref.current) {
+      ring2Ref.current.rotation.z += delta * 0.24;
+      ring2Ref.current.rotation.x += delta * 0.14;
+    }
+    if (ring3Ref.current) {
+      ring3Ref.current.rotation.y -= delta * 0.2;
     }
   });
 
   return (
-    <Float speed={1.5} floatIntensity={0.35}>
-      <mesh ref={meshRef}>
-        <icosahedronGeometry args={[0.78, 1]} />
-        <meshStandardMaterial
-          color="#142E50"
-          emissive="#0799A5"
-          emissiveIntensity={0.75}
-          wireframe
-        />
-      </mesh>
-      <mesh ref={ringRef} rotation={[Math.PI / 2.2, 0, 0]}>
-        <torusGeometry args={[1.22, 0.024, 14, 72]} />
-        <meshStandardMaterial
-          color="#70C900"
-          emissive="#70C900"
-          emissiveIntensity={0.95}
-        />
-      </mesh>
-    </Float>
+    <group ref={rootRef}>
+      <Float speed={1.5} floatIntensity={0.3}>
+        {/* Inner glowing plasma core */}
+        <mesh>
+          <sphereGeometry args={[0.45, 24, 24]} />
+          <meshStandardMaterial
+            color="#2563EB"
+            emissive="#22D3EE"
+            emissiveIntensity={1.1}
+            metalness={0.9}
+            roughness={0.15}
+          />
+        </mesh>
+
+        {/* Outer wireframe icosahedron */}
+        <mesh ref={meshRef}>
+          <icosahedronGeometry args={[0.84, 1]} />
+          <meshStandardMaterial
+            color="#3B82F6"
+            emissive="#22D3EE"
+            emissiveIntensity={0.85}
+            wireframe
+          />
+        </mesh>
+
+        {/* Orbit light trails */}
+        <mesh ref={ring1Ref} rotation={[Math.PI / 2.2, 0.2, 0]}>
+          <torusGeometry args={[1.38, 0.022, 14, 84]} />
+          <meshStandardMaterial
+            color="#22D3EE"
+            emissive="#22D3EE"
+            emissiveIntensity={1.05}
+          />
+        </mesh>
+
+        <mesh ref={ring2Ref} rotation={[-Math.PI / 2.6, 0.6, 0.3]}>
+          <torusGeometry args={[1.85, 0.016, 12, 84]} />
+          <meshStandardMaterial
+            color="#8B5CF6"
+            emissive="#8B5CF6"
+            emissiveIntensity={0.95}
+          />
+        </mesh>
+
+        <mesh ref={ring3Ref} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[2.3, 0.012, 12, 96]} />
+          <meshStandardMaterial
+            color="#3B82F6"
+            emissive="#3B82F6"
+            emissiveIntensity={0.6}
+            transparent
+            opacity={0.45}
+          />
+        </mesh>
+      </Float>
+    </group>
   );
 }
 
@@ -104,15 +209,16 @@ export default function TechConstellationScene({
   return (
     <Canvas
       dpr={[1, 1.5]}
-      camera={{ position: [0, 0.2, isMobile ? 6.2 : 5.5], fov: 46 }}
-      gl={{ antialias: true, alpha: true }}
+      camera={{ position: [0, 0.25, isMobile ? 6.4 : 5.7], fov: 46 }}
+      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       className="w-full h-full"
     >
-      <ambientLight intensity={0.75} />
-      <pointLight position={[4, 4, 5]} intensity={1.9} color="#18C8D4" />
-      <pointLight position={[-4, -3, 4]} intensity={1.5} color="#70C900" />
+      <ambientLight intensity={0.7} />
+      <pointLight position={[4, 4, 5]} intensity={2.2} color="#22D3EE" />
+      <pointLight position={[-4, -3, 4]} intensity={1.8} color="#8B5CF6" />
+      <pointLight position={[0, 5, -3]} intensity={1.4} color="#3B82F6" />
 
-      <CentralCore />
+      <CentralCore isMobile={isMobile} />
       {items.map((item, idx) => (
         <ConstellationNode
           key={item.id}
@@ -125,12 +231,12 @@ export default function TechConstellationScene({
         />
       ))}
       <Sparkles
-        count={isMobile ? 22 : 55}
-        scale={[6, 4, 4]}
-        size={2}
-        speed={0.3}
-        color="#18C8D4"
-        opacity={0.55}
+        count={isMobile ? 28 : 68}
+        scale={[6.5, 4.4, 4.4]}
+        size={2.1}
+        speed={0.32}
+        color="#22D3EE"
+        opacity={0.62}
       />
     </Canvas>
   );

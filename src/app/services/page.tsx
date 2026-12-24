@@ -11,6 +11,7 @@ import {
 } from "@/data/services";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import { MetallicText } from "@/components/ui/MetallicText";
 import { getWhatsAppUrl } from "@/lib/utils";
 
 export default function ServicesPage() {
@@ -22,16 +23,22 @@ export default function ServicesPage() {
       : SERVICES.filter((s) => s.category === activeCategory);
 
   return (
-    <div className="bg-[#F3F8FC] min-h-screen">
+    <div className="bg-[#030712] text-white min-h-screen">
       {/* Dark Header */}
-      <section className="relative bg-deep-space bg-circuit-grid-dark pt-32 pb-16 text-white overflow-hidden">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-          <span className="inline-block font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold uppercase tracking-[0.2em] text-[#70C900]">
+      <section className="relative bg-cosmos bg-circuit-grid-dark pt-36 pb-16 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/3 w-[520px] h-[320px] rounded-full bg-blue-600/18 blur-[140px]"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+          <span className="inline-block font-[family-name:var(--font-jetbrains-mono)] text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
             // 10 Specialized Services
           </span>
-          <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight max-w-4xl leading-[1.08]">
-            Complete Technology Solutions for{" "}
-            <span className="text-reboot-gradient">Modern Growth.</span>
+          <h1 className="font-[family-name:var(--font-space-grotesk)] text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] max-w-4xl leading-[1.06]">
+            <span className="text-3d-depth">Complete Technology Solutions for </span>
+            <MetallicText effect="cinematic-glow" depth interactive>
+              Modern Growth.
+            </MetallicText>
           </h1>
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
             From interactive 3D websites and digital marketing to touchscreen POS systems,
@@ -47,10 +54,10 @@ export default function ServicesPage() {
                   key={cat}
                   type="button"
                   onClick={() => setActiveCategory(cat)}
-                  className={`min-h-[42px] px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
+                  className={`min-h-[44px] px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
                     active
-                      ? "bg-[#70C900] text-[#071222] border-[#70C900] font-bold shadow-[0_0_20px_rgba(112,201,0,0.4)]"
-                      : "bg-white/8 text-slate-200 border-white/15 hover:border-[#18C8D4]"
+                      ? "bg-gradient-to-r from-blue-600 via-cyan-400 to-[#70C900] text-[#020617] border-transparent font-bold shadow-[0_0_24px_rgba(34,211,238,0.4)]"
+                      : "bg-white/[0.04] text-slate-300 border-white/15 hover:border-cyan-400/50 hover:text-white"
                   }`}
                 >
                   {cat}
@@ -61,10 +68,10 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Services Grid */}
-      <section className="py-16 sm:py-20">
+      {/* Interactive 3D Services Grid */}
+      <section className="py-16 sm:py-24 bg-[#040915] border-t border-white/5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {filtered.map((service, idx) => (
               <motion.div
                 key={service.id}
@@ -75,36 +82,30 @@ export default function ServicesPage() {
                 className="scroll-mt-28"
               >
                 <TiltCard
-                  glowColor={service.accent === "lime" ? "lime" : "teal"}
+                  glowColor={idx % 3 === 0 ? "cyan" : idx % 3 === 1 ? "blue" : "violet"}
                   className="h-full p-6 sm:p-8 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-4 mb-5">
                       <div className="flex items-center gap-4">
-                        <div
-                          className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg shrink-0 ${
-                            service.accent === "lime"
-                              ? "bg-[#142E50] text-[#70C900]"
-                              : "bg-[#142E50] text-[#18C8D4]"
-                          }`}
-                        >
+                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0F2447] to-[#061124] border border-cyan-400/35 text-cyan-300 flex items-center justify-center shadow-lg shrink-0 group-hover:scale-110 group-hover:-rotate-6 transition-transform">
                           <ServiceIcon name={service.iconName} className="w-7 h-7" />
                         </div>
                         <div>
-                          <span className="font-[family-name:var(--font-jetbrains-mono)] text-[11px] font-bold uppercase tracking-wider text-[#0799A5]">
+                          <span className="font-[family-name:var(--font-jetbrains-mono)] text-[11px] font-bold uppercase tracking-wider text-cyan-300">
                             {service.number} • {service.category}
                           </span>
-                          <h2 className="font-[family-name:var(--font-space-grotesk)] text-xl sm:text-2xl font-bold text-[#142E50] mt-0.5">
+                          <h2 className="font-[family-name:var(--font-space-grotesk)] text-xl sm:text-2xl font-bold text-white mt-0.5">
                             {service.title}
                           </h2>
                         </div>
                       </div>
                     </div>
 
-                    <p className="text-sm font-semibold text-[#0799A5] mb-2">
+                    <p className="text-sm font-semibold text-cyan-300 mb-2">
                       {service.tagline}
                     </p>
-                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                       {service.description}
                     </p>
 
@@ -116,9 +117,9 @@ export default function ServicesPage() {
                         {service.features.map((feat) => (
                           <li
                             key={feat}
-                            className="flex items-start gap-2.5 text-sm text-slate-700"
+                            className="flex items-start gap-2.5 text-sm text-slate-200"
                           >
-                            <CheckCircle2 className="w-4 h-4 text-[#4E8F00] shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 text-[#70C900] shrink-0 mt-0.5" />
                             <span>{feat}</span>
                           </li>
                         ))}
@@ -129,7 +130,7 @@ export default function ServicesPage() {
                       {service.idealFor.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full bg-[#F3F8FC] border border-[#142E50]/10 px-3 py-1 text-xs font-medium text-[#142E50]"
+                          className="rounded-full bg-white/[0.05] border border-white/12 px-3 py-1 text-xs font-medium text-cyan-200"
                         >
                           {tag}
                         </span>
@@ -137,10 +138,10 @@ export default function ServicesPage() {
                     </div>
                   </div>
 
-                  <div className="mt-6 pt-5 border-t border-[#142E50]/10 flex flex-wrap items-center gap-3">
+                  <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-3">
                     <Link
                       href={`/contact?service=${service.slug}`}
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-full bg-[#142E50] hover:bg-[#0799A5] text-white px-5 py-2.5 text-xs sm:text-sm font-bold transition-colors"
+                      className="btn-sheen flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 min-h-[46px] rounded-full bg-gradient-to-r from-blue-600 via-cyan-400 to-[#70C900] text-[#020617] px-5 py-2.5 text-xs sm:text-sm font-bold shadow-[0_0_22px_rgba(34,211,238,0.28)] transition-all"
                     >
                       <span>Get a Quotation</span>
                       <ArrowUpRight className="w-4 h-4" />
@@ -151,9 +152,9 @@ export default function ServicesPage() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-full bg-[#70C900]/15 hover:bg-[#70C900]/25 text-[#142E50] px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 min-h-[46px] rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors"
                     >
-                      <MessageCircle className="w-4 h-4 text-[#4E8F00]" />
+                      <MessageCircle className="w-4 h-4 text-[#70C900]" />
                       <span>WhatsApp</span>
                     </a>
                   </div>
